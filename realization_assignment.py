@@ -47,3 +47,10 @@ sorted_successful = dict(sorted(successful, key=lambda x: x[1], reverse=True))
 
 with open("top_categories.json", "w", encoding="UTF-8", ) as file:
     json.dump(sorted_successful, file, indent=2, ensure_ascii=False)
+
+import pandas as pd
+df = pd.DataFrame(sorted_successful.items(), columns=["product_category", "net_profit"])
+print("--- DataFrame ---")
+print(df)
+
+
