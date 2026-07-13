@@ -1,4 +1,4 @@
-transaction_id,date,region,product_category,quantity,revenue,net profit
+transaction_id,date,region,product_category,quantity,revenue,net_profit
 TRX00001,2026-01-27,North America,Software,53,18677.2,16174.46
 TRX00002,2026-06-06,Africa,Food,101,42191.74,35145.72
 TRX00003,2026-05-18,Australia,Software,133,67115.79,60538.44
