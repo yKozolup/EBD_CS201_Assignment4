@@ -1,4 +1,6 @@
 import csv
+import tarfile
+
 with open("global_sales.csv", "r", encoding="UTF-8") as csvfile:
     list_of_dictionaries = list(csv.DictReader(csvfile))
 
@@ -16,10 +18,13 @@ for data in list_of_dictionaries:
     except:
         data["revenue"] = 0
 
-for value in dictionary:
+for region in dictionary:
     try:
-        dictionary[value] = float(dictionary[value])
+        dictionary[region] = float(dictionary[region])
     except:
-        dictionary[value] = 0
+        dictionary[region] = 0
 
-
+for data in list_of_dictionaries:
+    tariff = dictionary.get(data["region"])
+    data["net_profit"] = data["revenue"] - (data["revenue"]*(tariff/100))
+print(list_of_dictionaries)
