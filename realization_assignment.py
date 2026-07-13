@@ -1,5 +1,4 @@
 import csv
-import tarfile
 
 with open("global_sales.csv", "r", encoding="UTF-8") as csvfile:
     list_of_dictionaries = list(csv.DictReader(csvfile))
@@ -42,3 +41,9 @@ for product in list_of_dictionaries:
     new_dictionary[product["product_category"]] = round(new_dictionary[product["product_category"]] + product["net_profit"], 2)
 
 
+average_net_profit = sum(new_dictionary.values())/len(new_dictionary)
+successful = list(filter(lambda x: x[1] > average_net_profit, new_dictionary.items()))
+sorted_successful = dict(sorted(successful, key=lambda x: x[1], reverse=True))
+
+with open("top_categories.json", "w", encoding="UTF-8", ) as file:
+    json.dump(sorted_successful, file, indent=2, ensure_ascii=False)
