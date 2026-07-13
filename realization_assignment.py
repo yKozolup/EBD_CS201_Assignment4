@@ -26,5 +26,11 @@ for region in dictionary:
 
 for data in list_of_dictionaries:
     tariff = dictionary.get(data["region"])
-    data["net_profit"] = data["revenue"] - (data["revenue"]*(tariff/100))
-print(list_of_dictionaries)
+    data["net profit"] = round(data["revenue"] - (data["revenue"]*(tariff/100)), 2)
+
+with open("cleaned_sales_updated.csv", "w", encoding="UTF-8", newline ="") as file:
+    columns = list(list_of_dictionaries[0].keys())
+    writer = csv.DictWriter(file, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(list_of_dictionaries)
+
