@@ -1,3 +1,6 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
 import csv
 import json
 from csv import DictWriter
@@ -48,3 +51,17 @@ pretty_top_categories = {key: round(value, 2) for key, value in top_categories.i
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
     json.dump(pretty_top_categories, file, indent=4)
+
+data={
+    "Categories": pretty_top_categories.keys(),
+    "Net profit": pretty_top_categories.values()
+}
+df = pd.DataFrame(data)
+print(df)
+
+fig, ax = plt.subplots()
+ax.bar(data['Categories'], data['Net profit'], color='pink')
+ax.set_title('Net profit')
+ax.set_xlabel("Categories")
+ax.set_ylabel("Net profits in millions")
+plt.show()
