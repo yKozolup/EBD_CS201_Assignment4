@@ -23,3 +23,11 @@ for region, tariff in regional_tariffs.items():
     if tariff == "N/A":
         regional_tariffs[region] = 0
 
+
+for sale in ql_sales:
+    sale["net_profit"] = sale["revenue"] - sale["revenue"] * regional_tariffs[sale["region"]]/100
+
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"])
+    writer.writeheader()
+    writer.writerows(ql_sales)
