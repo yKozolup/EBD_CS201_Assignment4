@@ -61,7 +61,7 @@ print(df)
 
 fig, ax = plt.subplots()
 ax.bar(data['Categories'], data['Net profit'], color='pink')
-ax.set_title('Net profit')
+ax.set_title('Net profit of top categories')
 ax.set_xlabel("Categories")
 ax.set_ylabel("Net profits in millions")
 plt.show()
