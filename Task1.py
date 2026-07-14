@@ -33,6 +33,7 @@ with open(r'C:\EBD_CS201_Assignment4_KyryloIovenko\clean_sales_updated.csv', 'w'
     writer.writerows(list_of_dictionaries)
 
 profit_per_category = {}
+quantity_per_category = {}
 with open(r'C:\EBD_CS201_Assignment4_KyryloIovenko\clean_sales_updated.csv', 'r') as csvfile_clean:
     clean_reader = csv.DictReader(csvfile_clean)
     for row in clean_reader:
@@ -40,4 +41,12 @@ with open(r'C:\EBD_CS201_Assignment4_KyryloIovenko\clean_sales_updated.csv', 'r'
         if not cur_category in profit_per_category:
             profit_per_category[cur_category] = 0
         profit_per_category[cur_category] += float(row['net_profit'])
-print(profit_per_category)
+
+        if not cur_category in quantity_per_category:
+            quantity_per_category[cur_category] = 0
+        quantity_per_category[cur_category] += int(row['quantity'])
+print(quantity_per_category)
+
+
+
+
