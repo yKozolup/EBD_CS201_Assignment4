@@ -43,3 +43,6 @@ for sale in ql_sales:
 average = total / len(netpr_categories)
 filtered_categories = dict(filter(lambda item: item[1] >= average, netpr_categories.items()))
 top_categories = dict(sorted(filtered_categories.items(), key=lambda item: item[1]))
+
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(top_categories, file, indent=4)
