@@ -57,6 +57,14 @@ filtered_categories = [category for category in profit_per_category if profit_pe
 filtered_categories.sort(key=lambda x: profit_per_category[x], reverse=True)
 print(filtered_categories)
 
+final_categories = {}
+for category in filtered_categories:
+    final_categories[category] = profit_per_category[category]
+
+with open(r'C:\EBD_CS201_Assignment4_KyryloIovenko\top_categories.json', 'w') as top_categories_json:
+    json.dump(final_categories, top_categories_json, indent=4)
+
+
 
 
 
