@@ -1,5 +1,6 @@
 import csv
 import json
+from csv import DictWriter
 
 with open("global_sales.csv", "r", encoding="utf-8") as file:
     reader = csv.DictReader(file)
@@ -43,6 +44,7 @@ for sale in ql_sales:
 average = total / len(netpr_categories)
 filtered_categories = {key: value for key, value in netpr_categories.items() if value >= average}
 top_categories = dict(sorted(filtered_categories.items(), key=lambda item: item[1]))
+pretty_top_categories = {key: round(value, 2) for key, value in top_categories.items()}
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
-    json.dump(top_categories, file, indent=4)
+    json.dump(pretty_top_categories, file, indent=4)
