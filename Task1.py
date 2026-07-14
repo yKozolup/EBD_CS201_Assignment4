@@ -31,3 +31,13 @@ with open(r'C:\EBD_CS201_Assignment4_KyryloIovenko\clean_sales_updated.csv', 'w'
     writer = csv.DictWriter(clean_csvfile, fieldnames=['transaction_id','date','region','product_category','quantity','revenue','net_profit'])
     writer.writeheader()
     writer.writerows(list_of_dictionaries)
+
+profit_per_category = {}
+with open(r'C:\EBD_CS201_Assignment4_KyryloIovenko\clean_sales_updated.csv', 'r') as csvfile_clean:
+    clean_reader = csv.DictReader(csvfile_clean)
+    for row in clean_reader:
+        cur_category = row['product_category']
+        if not cur_category in profit_per_category:
+            profit_per_category[cur_category] = 0
+        profit_per_category[cur_category] += float(row['net_profit'])
+print(profit_per_category)
