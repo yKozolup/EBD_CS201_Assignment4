@@ -33,8 +33,13 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as fil
     writer.writerows(ql_sales)
 
 netpr_categories = {}
+total = 0
 for sale in ql_sales:
     if sale["product_category"] not in netpr_categories:
         netpr_categories[sale["product_category"]] = 0
     netpr_categories[sale["product_category"]] += sale["net_profit"]
-print(netpr_categories)
+    total += sale["net_profit"]
+
+average = total / len(netpr_categories)
+filtered_categories = dict(filter(lambda item: item[1] >= average, netpr_categories.items()))
+top_categories = dict(sorted(filtered_categories.items(), key=lambda item: item[1]))
