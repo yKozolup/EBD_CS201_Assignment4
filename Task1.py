@@ -45,7 +45,19 @@ with open(r'C:\EBD_CS201_Assignment4_KyryloIovenko\clean_sales_updated.csv', 'r'
         if not cur_category in quantity_per_category:
             quantity_per_category[cur_category] = 0
         quantity_per_category[cur_category] += int(row['quantity'])
+print(profit_per_category)
 print(quantity_per_category)
+suma_values = 0
+for values in profit_per_category.values():
+    suma_values += values
+print(suma_values)
+suma_quantities = 0
+for values in quantity_per_category.values():
+    suma_quantities += values
+print(suma_quantities)
+average_profit = suma_values/suma_quantities
+print(average_profit)
+
 
 
 
