@@ -6,6 +6,25 @@ with open('regional_tariffs.json', 'r', encoding='utf8') as file:
 
 
 with open('global_sales.csv', 'r', encoding='utf8') as file:
-    list_of_dictionarie = list(csv.DictReader(file))
+    list_of_dictionaries = list(csv.DictReader(file))
 
 
+for region, tariffs in dictionary.items():
+    if tariffs == 'N/A':
+        dictionary[region] = 0
+    else:
+        dictionary[region] = float(tariffs)
+
+
+for quantity in list_of_dictionaries:
+    if quantity['quantity'] == 'N/A':
+        quantity['quantity'] = 0
+    else:
+        quantity['quantity'] = int(quantity['quantity'])
+
+
+for rev in list_of_dictionaries:
+    if rev['revenue'] == 'N/A':
+        rev['revenue'] = 0
+    else:
+        rev['revenue'] = float(rev['revenue'])
