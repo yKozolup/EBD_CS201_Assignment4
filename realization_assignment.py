@@ -10,17 +10,17 @@ with open("regional_tariffs.json", "r", encoding="UTF-8") as jsonfile:
 for data in list_of_dictionaries:
     try:
         data["quantity"] = int(data["quantity"])
-    except:
+    except ValueError:
         data["quantity"] = 0
     try:
         data["revenue"] = float(data["revenue"])
-    except:
+    except ValueError:
         data["revenue"] = 0
 
 for region in dictionary:
     try:
         dictionary[region] = float(dictionary[region])
-    except:
+    except ValueError:
         dictionary[region] = 0
 
 for data in list_of_dictionaries:
@@ -54,7 +54,7 @@ print("--- DataFrame ---")
 print(df)
 
 import matplotlib.pyplot as plt
-plt.figure(figsize=(7, 5))
+plt.figure(figsize=(7.0, 5.0))
 bars = plt.bar(df["product_category"], df["net_profit"] / 1_000_000, color="pink")
 plt.title("Top Products Net Profit")
 plt.xlabel("Product Category")
