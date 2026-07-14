@@ -31,3 +31,10 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as fil
     writer = csv.DictWriter(file, fieldnames=["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"])
     writer.writeheader()
     writer.writerows(ql_sales)
+
+netpr_categories = {}
+for sale in ql_sales:
+    if sale["product_category"] not in netpr_categories:
+        netpr_categories[sale["product_category"]] = 0
+    netpr_categories[sale["product_category"]] += sale["net_profit"]
+print(netpr_categories)
