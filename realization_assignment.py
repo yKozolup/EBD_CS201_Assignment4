@@ -53,4 +53,24 @@ df = pd.DataFrame(sorted_successful.items(), columns=["product_category", "net_p
 print("--- DataFrame ---")
 print(df)
 
+import matplotlib.pyplot as plt
+plt.figure(figsize=(7, 5))
+bars = plt.bar(df["product_category"], df["net_profit"] / 1_000_000, color="pink")
+plt.title("Top Products Net Profit")
+plt.xlabel("Product Category")
+plt.ylabel("Net Profit (Millions, $)")
+plt.grid(axis='y', linestyle='--')
 
+for bar in bars:
+    height = bar.get_height()
+    label_text = f"{height:.2f}M$"
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,  # координата X (по центру стовпчика)
+        height,  # координата Y (верхівка стовпчика)
+        label_text,  # текст підпису
+        ha="center",  # вирівнювання по центру
+        va="bottom",  # розмістити трохи вище лінії стовпчика
+        fontsize=10,  # розмір шрифту
+        fontweight="bold"  # жирний шрифт
+    )
+plt.show()
