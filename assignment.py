@@ -29,3 +29,8 @@ for row in data_csv:
     region=row["region"]
     tariff=regional_tariffs[region]
     row["net_profit"]=row["revenue"]-(row["revenue"]*(tariff/100))
+
+with open("cleaned_sales_updated.csv","w",encoding="utf-8", newline="") as file:
+    writer=csv.DictWriter(file,fieldnames=["transaction_id","date","region","product_category","quantity","revenue","net_profit"])
+    writer.writeheader()
+    writer.writerows(data_csv)
