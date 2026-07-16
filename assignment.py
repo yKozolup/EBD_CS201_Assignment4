@@ -3,28 +3,29 @@ import json
 
 with open("global_sales.csv", encoding="utf-8") as file:
     reader = csv.DictReader(file)
-    data_csv=[i for i in reader]
+    data_csv = [i for i in reader]
+
 for row in data_csv:
-    if row["quantity"] == "N/A":
-        row["quantity"] = 0
+    if row["quantity"]=="N/A":
+        row["quantity"]=0
     else:
-        row["quantity"] = int(row["quantity"])
+        row["quantity"]=int(row["quantity"])
 
-    if row["revenue"] == "N/A":
-        row["revenue"] = 0.0
+    if row["revenue"]=="N/A":
+        row["revenue"]=0.0
     else:
-        row["revenue"] = float(row["revenue"])
+        row["revenue"]=float(row["revenue"])
 
-
-
-
-
-with open("regional_tariffs.json", encoding="utf-8") as file:
+with open("regional_tariffs.json",encoding="utf-8") as file:
     regional_tariffs=json.load(file)
 
-
 for tariff in regional_tariffs:
-    if regional_tariffs[tariff] == "N/A":
-        regional_tariffs[tariff] = 0.0
+    if regional_tariffs[tariff]=="N/A":
+        regional_tariffs[tariff]=0.0
     else:
-        regional_tariffs[tariff] = float(regional_tariffs[tariff])
+        regional_tariffs[tariff]=float(regional_tariffs[tariff])
+
+for row in data_csv:
+    region=row["region"]
+    tariff=regional_tariffs[region]
+    row["net_profit"]=row["revenue"]-(row["revenue"]*(tariff/100))
