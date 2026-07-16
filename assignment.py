@@ -34,3 +34,12 @@ with open("cleaned_sales_updated.csv","w",encoding="utf-8", newline="") as file:
     writer=csv.DictWriter(file,fieldnames=["transaction_id","date","region","product_category","quantity","revenue","net_profit"])
     writer.writeheader()
     writer.writerows(data_csv)
+
+category_profit = {}
+
+for row in data_csv:
+    if row["product_category"] in category_profit:
+        category_profit[row["product_category"]] += row["net_profit"]
+    else:
+        category_profit[row["product_category"]] = row["net_profit"]
+print(category_profit)
