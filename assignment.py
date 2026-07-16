@@ -64,3 +64,16 @@ df = pd.DataFrame(list(top_categories_sorted), columns=["category","net_profit"]
 df["net_profit"]=df["net_profit"].round(2)
 df.index=df.index + 1
 print(df)
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(6, 7))
+plt.bar(df['category'], df['net_profit'], color='purple')
+
+plt.title('Top categories', fontsize=14)
+plt.xlabel('Product category', fontsize=14)
+plt.ylabel('Net profit', fontsize=14)
+
+
+plt.savefig('top_categories_chart.png', dpi=150)
+plt.show()
