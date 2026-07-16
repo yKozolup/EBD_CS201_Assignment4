@@ -58,3 +58,9 @@ top_categories_sorted=sorted(top_categories.items(), key=lambda x: x[1], reverse
 
 with open("top_categories.json","w", encoding="utf-8") as file:
     json.dump(top_categories_sorted,file, indent=4)
+
+import pandas as pd
+df = pd.DataFrame(list(top_categories_sorted), columns=["category","net_profit"])
+df["net_profit"]=df["net_profit"].round(2)
+df.index=df.index + 1
+print(df)
