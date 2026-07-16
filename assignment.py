@@ -55,4 +55,6 @@ avg_net=total/count
 
 top_categories=dict(filter(lambda x: x[1]>avg_net,category_profit.items()))
 top_categories_sorted=sorted(top_categories.items(), key=lambda x: x[1], reverse=True)
-print(json.dumps(top_categories_sorted, indent=1))
+
+with open("top_categories.json","w", encoding="utf-8") as file:
+    json.dump(top_categories_sorted,file, indent=4)
