@@ -43,3 +43,15 @@ for row in data_csv:
     else:
         category_profit[row["product_category"]] = row["net_profit"]
 print(category_profit)
+
+total=0
+count=0
+
+for category in category_profit:
+    total+=category_profit[category]
+    count+=1
+
+avg_net=total/count
+
+top_categories=dict(filter(lambda x: x[1]>avg_net,category_profit.items()))
+
