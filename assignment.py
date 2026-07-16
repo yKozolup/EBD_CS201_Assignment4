@@ -42,7 +42,7 @@ for row in data_csv:
         category_profit[row["product_category"]] += row["net_profit"]
     else:
         category_profit[row["product_category"]] = row["net_profit"]
-print(category_profit)
+
 
 total=0
 count=0
@@ -54,4 +54,5 @@ for category in category_profit:
 avg_net=total/count
 
 top_categories=dict(filter(lambda x: x[1]>avg_net,category_profit.items()))
-
+top_categories_sorted=sorted(top_categories.items(), key=lambda x: x[1], reverse=True)
+print(json.dumps(top_categories_sorted, indent=1))
