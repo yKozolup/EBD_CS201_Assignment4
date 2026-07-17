@@ -63,5 +63,13 @@ sort по дефолту сортує від меншого до більшог�
 successful_products = [{key:value} for key,value in category_profit.items() if value > sum(category_profit.values())/len(category_profit.keys())]
 successful_products.sort(key=lambda x:list(x.values())[0],reverse=True)
 
+successful_products_dict = {}
+for elem in successful_products: #перетворили список словників, в один словник для запису в json
+    successful_products_dict[list(elem.keys())[0]] = round(list(elem.values())[0],2)
+
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(successful_products_dict, file, indent=4)
+
+
 
 
