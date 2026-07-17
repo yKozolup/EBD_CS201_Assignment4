@@ -14,7 +14,7 @@ for tran in global_sales_updated:
             total_category_profit[tran["product_category"]] += float(tran["net_profit"])
 
 avg = sum(total_category_profit.values()) / len(total_category_profit)
-above_avg = {category: profit for category, profit in total_category_profit.items() if profit > avg}
+above_avg = {category: round(profit, 2) for category, profit in total_category_profit.items() if profit > avg}
 
 top_categories = dict(sorted(above_avg.items(), key=lambda item: item[1], reverse=True))
 
