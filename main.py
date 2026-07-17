@@ -27,6 +27,13 @@ for key,value in regional_tariffs_data.items():
         regional_tariffs_data[key] = 0
         regional_tariffs_data[key] = float(regional_tariffs_data[key])
 
-
 for elem in global_sales_data:
-    elem["net_profit"] = elem["revenue"] - (elem["revenue"]*(regional_tariffs_data[elem["region"]])/100)
+    elem["net_profit"] = round(elem["revenue"] - (elem["revenue"]*(regional_tariffs_data[elem["region"]])/100), 3)
+
+columns = global_sales_data[0].keys()
+
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(global_sales_data)
+
