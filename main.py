@@ -1,5 +1,6 @@
 import csv
 import json #імпортували модулі для роботи з csv та json файлами
+import pandas as pd #імпортували моудль для роботи з таблицями
 
 with open("global_sales.csv", "r", encoding="utf-8") as file: #відкрили файл для читання і зробили список словників, де словник це рядок таблиці, а ключі в цьому словнику це назви колонок
     global_sales_data = list(csv.DictReader(file))
@@ -67,9 +68,14 @@ successful_products_dict = {}
 for elem in successful_products: #перетворили список словників, в один словник для запису в json
     successful_products_dict[list(elem.keys())[0]] = round(list(elem.values())[0],2)
 
+# створили файл, де записали успішні категорії
 with open("top_categories.json", "w", encoding="utf-8") as file:
-    json.dump(successful_products_dict, file, indent=4)
+    json.dump(successful_products, file, indent=4)
 
-
-
-
+# створили таблицю з колонками категорія / чистий прибуток, і записали рядки, які в коді є парами ключ значення
+# такий обʼєкт треба для запису в json
+df = pd.DataFrame(
+    successful_products_dict.items(),
+    columns=["product_category", "net_profit"]
+)
+print(df)
