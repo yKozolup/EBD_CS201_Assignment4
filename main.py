@@ -28,3 +28,8 @@ for rev in list_of_dictionaries:
         rev['revenue'] = 0
     else:
         rev['revenue'] = float(rev['revenue'])
+
+for row in list_of_dictionaries:
+    tariff = dictionary[row['region']]
+    net_profit = row['revenue'] - (row['revenue']*(tariff/100))
+    row['net_profit'] = net_profit
