@@ -31,11 +31,6 @@ for region, tariff in regional_tariffs.items():
 for sale in ql_sales:
     sale["net_profit"] = sale["revenue"] - sale["revenue"] * regional_tariffs[sale["region"]]/100
 
-with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
-    writer = csv.DictWriter(file, fieldnames=["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"])
-    writer.writeheader()
-    writer.writerows(ql_sales)
-
 netpr_categories = {}
 total = 0
 for sale in ql_sales:
@@ -45,12 +40,19 @@ for sale in ql_sales:
     total += sale["net_profit"]
 
 average = total / len(netpr_categories)
-filtered_categories = {key: value for key, value in netpr_categories.items() if value >= average}
-top_categories = dict(sorted(filtered_categories.items(), key=lambda item: item[1]))
+filtered_categories = {key: value for key, value in netpr_categories.items() if value > average}
+top_categories = dict(sorted(filtered_categories.items(), key=lambda item: item[1], reverse=True))
 pretty_top_categories = {key: round(value, 2) for key, value in top_categories.items()}
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
     json.dump(pretty_top_categories, file, indent=4)
+
+for sale in ql_sales:
+    sale["net_profit"] = round(sale["net_profit"], 2)
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"])
+    writer.writeheader()
+    writer.writerows(ql_sales)
 
 data={
     "Categories": pretty_top_categories.keys(),
