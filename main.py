@@ -71,7 +71,7 @@ for elem in successful_products: #перетворили список словн
 
 # створили файл, де записали успішні категорії
 with open("top_categories.json", "w", encoding="utf-8") as file:
-    json.dump(successful_products, file, indent=4)
+    json.dump(successful_products_dict, file, indent=4)
 
 # створили таблицю з колонками категорія / чистий прибуток, і записали рядки, які в коді є парами ключ значення
 # такий обʼєкт треба для запису в json
@@ -81,6 +81,7 @@ df = pd.DataFrame(
 )
 print(df)
 
+# створили графік(стовпчаста діаграма), по вісі Х назва категорії, по У чистий прибуток
 fig,ax = plt.subplots()
 ax.bar(df["product_category"], df["net_profit"], color="lightpink")
 ax.set_title("Top products' net profit")
