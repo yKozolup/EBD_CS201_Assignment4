@@ -13,5 +13,7 @@ for tran in global_sales_updated:
         if tran["product_category"] == category:
             total_category_profit[tran["product_category"]] += float(tran["net_profit"])
 
-
+avg = sum(total_category_profit.values()) / len(total_category_profit)
+above_avg = {category: profit for category, profit in total_category_profit.items() if profit > avg}
 print(total_category_profit)
+print(above_avg)
