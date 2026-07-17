@@ -1,6 +1,7 @@
 import csv
 import json #імпортували модулі для роботи з csv та json файлами
 import pandas as pd #імпортували моудль для роботи з таблицями
+import matplotlib.pyplot as plt
 
 with open("global_sales.csv", "r", encoding="utf-8") as file: #відкрили файл для читання і зробили список словників, де словник це рядок таблиці, а ключі в цьому словнику це назви колонок
     global_sales_data = list(csv.DictReader(file))
@@ -79,3 +80,10 @@ df = pd.DataFrame(
     columns=["product_category", "net_profit"]
 )
 print(df)
+
+fig,ax = plt.subplots()
+ax.bar(df["product_category"], df["net_profit"], color="lightpink")
+ax.set_title("Top products' net profit")
+ax.set_xlabel("product category")
+ax.set_ylabel("net profit")
+plt.show()
