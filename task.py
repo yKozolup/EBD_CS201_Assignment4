@@ -1,5 +1,7 @@
 import csv
 import json
+
+
 with open("global_sales.csv", "r", encoding="utf-8") as file:
     global_sales = list((csv.DictReader(file)))
 with open("regional_tariffs.json", "r", encoding="utf-8") as file:
@@ -10,6 +12,12 @@ for tran in global_sales:
         tran["quantity"] = 0
     if tran["revenue"] == "N/A":
         tran["revenue"] = 0
-    float(tran["revenue"])
-    float(tran["quantity"])
-print(global_sales)
+    tran["revenue"] = float(tran["revenue"])
+    tran["quantity"] = float(tran["quantity"])
+
+for region in regional_tariffs:
+    if regional_tariffs[region] == "N/A":
+        regional_tariffs[region] = 0
+
+for tran in global_sales:
+    tran["net_profit"] = tran["revenue"] - (tran["revenue"]*regional_tariffs[tran["region"]]/100)
