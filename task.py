@@ -21,3 +21,9 @@ for region in regional_tariffs:
 
 for tran in global_sales:
     tran["net_profit"] = tran["revenue"] - (tran["revenue"]*regional_tariffs[tran["region"]]/100)
+
+with open("global_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
+    columns = list(global_sales[0].keys())
+    writer = csv.DictWriter(file, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(global_sales)
