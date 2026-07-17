@@ -57,7 +57,7 @@ top_categories=dict(filter(lambda x: x[1]>avg_net,category_profit.items()))
 top_categories_sorted=sorted(top_categories.items(), key=lambda x: x[1], reverse=True)
 
 with open("top_categories.json","w", encoding="utf-8") as file:
-    json.dump(top_categories_sorted,file, indent=4)
+    json.dump([{"category":a, "value":b} for a,b in sorted(top_categories.items(), key=lambda x: x[1], reverse=True)],file, indent=4)
 
 import pandas as pd
 df = pd.DataFrame(list(top_categories_sorted), columns=["category","net_profit"])
