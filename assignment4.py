@@ -30,6 +30,14 @@ for region in tariffs:
     except ValueError:
         tariffs[region] = 0
 
+for sale in sales:
+    revenue = sale["revenue"]
+    if sale["region"] in tariffs:
+        tariff = tariffs[sale["region"]]
+        sale["net_profit"] = revenue - (revenue * (tariff / 100))
+        sale["net_profit"] = round(sale["net_profit"], 2)
+
+
 
 
 
