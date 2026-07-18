@@ -61,7 +61,10 @@ average_net_profit = round(average_net_profit, 2)
 more_than_average_net_profit = dict(filter(lambda pr: pr[1] > average_net_profit, category_sales.items()))
 
 sorted_net_profit = dict(sorted(more_than_average_net_profit.items(), key = lambda pr: pr[1], reverse = True))
-print(sorted_net_profit)
+
+with open("top_categories.json", "w", encoding = "utf-8") as file:
+    json.dump(sorted_net_profit, file, indent = 4)
+
 
 
 
