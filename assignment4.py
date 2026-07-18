@@ -42,6 +42,16 @@ with open("cleaned_sales_updated.csv", "w", encoding = "utf-8", newline = '') as
     writer.writeheader()
     writer.writerows(sales)
 
+category_sales = {}
+
+for sale in sales:
+    if sale["product_category"] not in category_sales:
+        category_sales[sale["product_category"]] = 0
+    category_sales[sale["product_category"]] += sale["net_profit"]
+
+for category in category_sales:
+    category_sales[category] = round(category_sales[category], 2)
+print(category_sales)
 
 
 
