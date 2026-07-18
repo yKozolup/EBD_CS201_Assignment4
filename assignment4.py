@@ -14,3 +14,25 @@ with open("regional_tariffs.json", "r", encoding = "utf-8") as file:
     for reg, tariff in reg_tariffs.items():
         tariffs[reg] = tariff
 
+for sale in sales:
+    try:
+        sale["quantity"] = int(sale["quantity"])
+    except ValueError:
+        sale["quantity"] = 0
+    try:
+        sale["revenue"] = float(sale["revenue"])
+    except ValueError:
+        sale["revenue"] = 0
+
+for region in tariffs:
+    try:
+        tariffs[region] = float(tariffs[region])
+    except ValueError:
+        tariffs[region] = 0
+
+
+
+
+
+
+
