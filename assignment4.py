@@ -37,7 +37,10 @@ for sale in sales:
         sale["net_profit"] = revenue - (revenue * (tariff / 100))
         sale["net_profit"] = round(sale["net_profit"], 2)
 
-
+with open("cleaned_sales_updated.csv", "w", encoding = "utf-8", newline = '') as file:
+    writer = csv.DictWriter(file, fieldnames = sales[0].keys())
+    writer.writeheader()
+    writer.writerows(sales)
 
 
 
