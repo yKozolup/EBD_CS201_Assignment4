@@ -51,8 +51,14 @@ for sale in sales:
 
 for category in category_sales:
     category_sales[category] = round(category_sales[category], 2)
-print(category_sales)
 
+suma = 0
+for category in category_sales:
+    suma += category_sales[category]
+average_net_profit = suma / len(category_sales)
+average_net_profit = round(average_net_profit, 2)
+
+more_than_average_net_profit = dict(filter(lambda pr: pr[1] > average_net_profit, category_sales.items()))
 
 
 
