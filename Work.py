@@ -9,6 +9,12 @@ with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
 with open("regional_tariffs.json", "r", encoding="utf-8") as jsonfile:
     regional_tariffs = json.load(jsonfile)
 
+for key, tariff in regional_tariffs.items():
+    if tariff == "N/A":
+        regional_tariffs[key] = 0
+    else:
+        regional_tariffs[key] = float(regional_tariffs[key])
+
 for sale in list_of_dictionaries:
     if sale["revenue"] == "N/A":
         sale["revenue"] = 0
@@ -19,7 +25,8 @@ for sale in list_of_dictionaries:
         sale["quantity"] = 0
     else:
         sale["quantity"] = float(sale["quantity"])
-    i = regional_tariffs[sale["region"]]
+
+    i = int(regional_tariffs[sale["region"]])
     net_profit = sale["revenue"] - (sale["revenue"] * (i / 100))
     sale["net_profit"] = net_profit
 
@@ -28,4 +35,9 @@ for region, tariff in regional_tariffs.items():
         regional_tariffs[region] = 0
     else:
         regional_tariffs[region] = float(tariff)
+
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, list_of_dictionaries[0].keys())
+    writer.writeheader()
+    writer.writerows(list_of_dictionaries)
 
