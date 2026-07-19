@@ -1,5 +1,7 @@
 import csv
 import json
+import pandas as pd
+import matplotlib.pyplot as plt
 
 sales = []
 tariffs = {}
@@ -66,5 +68,7 @@ with open("top_categories.json", "w", encoding = "utf-8") as file:
     json.dump(sorted_net_profit, file, indent = 4)
 
 
+df1 = pd.DataFrame(list(sorted_net_profit.items()), columns = ["Category", "Net profit"])
+print(df1)
 
 
