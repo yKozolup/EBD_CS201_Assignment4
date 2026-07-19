@@ -22,5 +22,10 @@ with open("cleaned_sales_updated.csv","w",encoding="utf-8",newline="") as file:
     writer.writeheader()  # Обов'язково записуємо заголовки колонок
     writer.writerows(sales)
 
-print(sales)
-print(regional_tariffs)
+profits={}
+for sale in sales:
+    if sale["product_category"] not in profits:
+        profits[sale["product_category"]]=sale["net_profit"]
+    profits[sale["product_category"]]+=sale["net_profit"]
+    profits[sale["product_category"]]=round(profits[sale["product_category"]],2)
+print(profits)
