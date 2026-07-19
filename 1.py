@@ -17,5 +17,7 @@ for sale in sales:
     for tariff in regional_tariffs:
         if sale["region"]==tariff:
             sale["net_profit"]=round(float(sale["revenue"])-(float(sale["revenue"])*(float(regional_tariffs[tariff])/100)),2)
+
+
 print(sales)
 print(regional_tariffs)
