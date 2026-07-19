@@ -28,4 +28,14 @@ for sale in sales:
         profits[sale["product_category"]]=sale["net_profit"]
     profits[sale["product_category"]]+=sale["net_profit"]
     profits[sale["product_category"]]=round(profits[sale["product_category"]],2)
+avg_profit=round(sum(profits.values())/len(profits),2)
+print(avg_profit)
 print(profits)
+effective_categories=dict(filter(lambda profit:profit[1]>avg_profit, profits.items()))
+print(effective_categories)
+sorted_effective_categories=dict(sorted(effective_categories.items(),key=lambda profit:profit[1],reverse=True))
+print(sorted_effective_categories)
+with open("top_categories.json","w",encoding="utf-8") as file:
+    json.dump(sorted_effective_categories,file,indent=4)
+
+
