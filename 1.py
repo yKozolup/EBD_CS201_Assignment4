@@ -1,5 +1,6 @@
 import csv
 import json
+import pandas as pd
 with open("global_sales.csv","r",encoding="utf-8") as file:
     reader=csv.DictReader(file)
     sales=list(reader)
@@ -37,5 +38,7 @@ sorted_effective_categories=dict(sorted(effective_categories.items(),key=lambda 
 print(sorted_effective_categories)
 with open("top_categories.json","w",encoding="utf-8") as file:
     json.dump(sorted_effective_categories,file,indent=4)
+df=pd.DataFrame(sorted_effective_categories.items(),columns=['Category', 'Profit'])
+print(df)
 
 
