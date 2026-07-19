@@ -57,3 +57,7 @@ new_net_profit = {category: summ for category, summ in sum_net_profit.items() if
 
 sorted_new_net_ptofit = sorted(new_net_profit.items(), key= lambda x:x[1], reverse=True)
 sorted_new_net_ptofit = dict(sorted_new_net_ptofit)
+
+
+with open('top_categories.json', 'w', encoding='utf8') as file:
+    json.dump(sorted_new_net_ptofit, file, indent=4)
