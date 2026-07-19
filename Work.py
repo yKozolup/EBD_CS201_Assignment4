@@ -9,5 +9,20 @@ with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
 with open("regional_tariffs.json", "r", encoding="utf-8") as jsonfile:
     regional_tariffs = json.load(jsonfile)
 
+for sale in list_of_dictionaries:
+    if sale["revenue"] == "N/A":
+        sale["revenue"] = 0
+    else:
+        sale["revenue"] = float(sale["revenue"])
+
+    if sale["quantity"] == "N/A":
+        sale["quantity"] = 0
+    else:
+        sale["quantity"] = float(sale["quantity"])
 
 
+for region, tariff in regional_tariffs.items():
+    if tariff == "N/A":
+        regional_tariffs[region] = 0
+    else:
+        regional_tariffs[region] = float(tariff)
