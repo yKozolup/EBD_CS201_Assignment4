@@ -56,9 +56,21 @@ for sale in sales:
     net_profit = revenue - (revenue * (tariff / 100))
     sale["net_profit"] = net_profit
 
-
 # Збережіть цей оновлений масив транзакцій (з новою колонкою) у новий файл cleaned_sales_updated.csv.
-
+columns = [
+    "transaction_id",
+    "date",
+    "region",
+    "product_category",
+    "quantity",
+    "revenue",
+    "net_profit"
+]
+with open("cleaned_sales_updated.csv", "w", encoding="UTF-8") as file:
+    writer = csv.DictWriter(file, fieldnames=columns)
+    writer.writeheader() # Обов'язково записуємо заголовки колонок
+    writer.writerows(sales)  # Записуємо всі словники зі списку sales
+    
 
 
 # Аналітика (Новий масив даних):
