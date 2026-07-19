@@ -17,7 +17,10 @@ for sale in sales:
     for tariff in regional_tariffs:
         if sale["region"]==tariff:
             sale["net_profit"]=round(float(sale["revenue"])-(float(sale["revenue"])*(float(regional_tariffs[tariff])/100)),2)
-
+with open("cleaned_sales_updated.csv","w",encoding="utf-8",newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=['transaction_id','date','region','product_category','quantity','revenue','net_profit'])
+    writer.writeheader()  # Обов'язково записуємо заголовки колонок
+    writer.writerows(sales)
 
 print(sales)
 print(regional_tariffs)
