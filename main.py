@@ -41,3 +41,11 @@ with open('cleaned_sales_updated.csv', 'w', encoding='utf8', newline='') as file
     writer = csv.DictWriter(file, fieldnames=columns)
     writer.writeheader()
     writer.writerows(list_of_dictionaries)
+
+
+sum_net_profit = {}
+for net_profit in list_of_dictionaries:
+    if net_profit['product_category'] not in sum_net_profit:
+        sum_net_profit[net_profit['product_category']] = net_profit['net_profit']
+    else:
+        sum_net_profit[net_profit['product_category']] += net_profit['net_profit']
