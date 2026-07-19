@@ -19,10 +19,13 @@ for sale in list_of_dictionaries:
         sale["quantity"] = 0
     else:
         sale["quantity"] = float(sale["quantity"])
-
+    i = regional_tariffs[sale["region"]]
+    net_profit = sale["revenue"] - (sale["revenue"] * (i / 100))
+    sale["net_profit"] = net_profit
 
 for region, tariff in regional_tariffs.items():
     if tariff == "N/A":
         regional_tariffs[region] = 0
     else:
         regional_tariffs[region] = float(tariff)
+
