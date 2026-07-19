@@ -34,3 +34,13 @@ with open('cleaned_sales_updated.csv', 'w', encoding='utf-8', newline='') as fil
     writer = csv.DictWriter(file, fieldnames=fieldnames)
     writer.writeheader()
     writer.writerows(data)
+#Analytics
+category_profit={}
+for d in data:
+    category=d['product_category']
+    profit=d['net_profit']
+    if category not in category_profit:
+        category_profit[category]=0.0
+    category_profit[category]+=profit
+average_profit=sum(category_profit.values())/len(category_profit)
+top_categories={category: profit for category, profit in category_profit.items() if profit>average_profit}
