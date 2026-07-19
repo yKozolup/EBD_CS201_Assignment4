@@ -72,3 +72,8 @@ df1 = pd.DataFrame(list(sorted_net_profit.items()), columns = ["Category", "Net 
 print(df1)
 
 
+plt.bar(sorted_net_profit.keys(), sorted_net_profit.values(), color = "cornflowerblue")
+plt.title("Чистий прибуток топ-категорій")
+plt.xlabel("Категорії")
+plt.ylabel("Чистий прибуток, млн")
+plt.show()
