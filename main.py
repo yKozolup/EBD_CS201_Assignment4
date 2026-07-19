@@ -53,3 +53,7 @@ for net_profit in list_of_dictionaries:
 
 avg_net_profit = sum(sum_net_profit.values()) / len(sum_net_profit.keys())
 new_net_profit = {category: summ for category, summ in sum_net_profit.items() if summ > avg_net_profit}
+
+
+sorted_new_net_ptofit = sorted(new_net_profit.items(), key= lambda x:x[1], reverse=True)
+sorted_new_net_ptofit = dict(sorted_new_net_ptofit)
