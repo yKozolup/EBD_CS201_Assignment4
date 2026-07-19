@@ -3,6 +3,8 @@ import matplotlib.pyplot as plt
 import csv
 import json
 
+from unicodedata import category
+
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     list_of_dictionaries = list(csv.DictReader(csvfile))
 
@@ -41,3 +43,9 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
     writer.writeheader()
     writer.writerows(list_of_dictionaries)
 
+sum_net_profit = {}
+for sale in list_of_dictionaries:
+    cat_name = sale["product_category"]
+    if cat_name not in sum_net_profit:
+        sum_net_profit[cat_name] = 0
+    sum_net_profit[cat_name] += sale["net_profit"]
