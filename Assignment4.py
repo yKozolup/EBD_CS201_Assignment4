@@ -48,6 +48,13 @@ for sale in sales:
 # Формула: net_profit = revenue - (revenue * (tariff / 100))
 # Увага: Тариф беріть зі зчитаного JSON-файлу за ключем region.
 
+for sale in sales:
+    region = sale["region"]
+    tariff = tariffs.get(region, 0)
+    revenue = sale["revenue"]
+    # можна було б використати round для зручності
+    net_profit = revenue - (revenue * (tariff / 100))
+    sale["net_profit"] = net_profit
 
 
 # Збережіть цей оновлений масив транзакцій (з новою колонкою) у новий файл cleaned_sales_updated.csv.
