@@ -10,7 +10,8 @@ sales = []
 
 with open("global_sales.csv", "r", encoding="UTF-8") as file:
     reader = csv.DictReader(file)
-
+# Читання CSV: Найзручніше читати таблиці за допомогою csv.DictReader.
+# Він автоматично розпізнає перший рядок як ключі для словників
     for row in reader:
         sales.append(row)
 
@@ -70,15 +71,21 @@ with open("cleaned_sales_updated.csv", "w", encoding="UTF-8") as file:
     writer = csv.DictWriter(file, fieldnames=columns)
     writer.writeheader() # Обов'язково записуємо заголовки колонок
     writer.writerows(sales)  # Записуємо всі словники зі списку sales
-    
-
 
 # Аналітика (Новий масив даних):
 # Створіть новий порожній словник.
 # Пройдіться по оновлених продажах і підрахуйте сумарний чистий прибуток (net_profit)
 # для кожної категорії товарів (product_category).
 
+category_profit = {}
 
+for sale in sales:
+    category = sale["product_category"]
+    if category not in category_profit:
+        category_profit[category] = 0
+    current_profit = category_profit[category]
+    current_profit = current_profit + sale["net_profit"]
+    category_profit[category] = current_profit
 
 # Розрахуйте середній прибуток серед усіх категорій.
 # Використовуючи базову функцію filter (або list comprehension),
