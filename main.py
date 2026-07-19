@@ -49,3 +49,7 @@ for net_profit in list_of_dictionaries:
         sum_net_profit[net_profit['product_category']] = net_profit['net_profit']
     else:
         sum_net_profit[net_profit['product_category']] += net_profit['net_profit']
+
+
+avg_net_profit = sum(sum_net_profit.values()) / len(sum_net_profit.keys())
+new_net_profit = {category: summ for category, summ in sum_net_profit.items() if summ > avg_net_profit}
