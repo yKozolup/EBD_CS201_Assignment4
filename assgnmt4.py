@@ -64,11 +64,20 @@ for row in sales_data:
 
     category_profit[category] += profit
 
+
+
+avg_profit = sum(category_profit.values()) / len(category_profit)
+print(f"Average profit: {avg_profit:.2f}")
+filtered_categories = [(category, profit) for category, profit in category_profit.items() if profit > avg_profit]
+sorted_categories = sorted(filtered_categories, key=lambda x: x[1], reverse=True)
+top_categories = dict(sorted_categories)
+print("Top categories by profit:")
+for category, profit in top_categories.items():
+    print(f"{category}: {profit:.2f}")
+
+
 print("Net profit for each category:")
 for category, profit in category_profit.items():
-    print(category, ":", round(profit, 2))
-
-
+    print(f"{category}: {profit:.2f}")
 print(f"First note net_profit {sales_data[0]}")
-
 print(f"Tariffs: {tariffs}")
