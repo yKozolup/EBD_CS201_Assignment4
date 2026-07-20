@@ -48,3 +48,15 @@ sorted_top_tuples=sorted(top_categories.items(), key=lambda i: i[1], reverse=Tru
 sorted_top_categories=dict(sorted_top_tuples)
 with open('top_categories.json', 'w', encoding='utf-8') as file:
     json.dump(sorted_top_categories, file, indent=4, ensure_ascii=False)
+#Visualization
+df=pd.DataFrame(list(sorted_top_categories.items()), columns=['category', 'profit'])
+print('-ТОП КАТЕГОРІЙ З ПРИБУТКОМ ВИЩЕ СЕРЕДНЬОГО-')
+print(df)
+
+plt.figure(figsize=(10,6))
+colors=['#2b5c8f', '#4682b4', '#20b2aa', '#3cb371']
+bars=plt.bar(df['category'], df['profit'],color=colors)
+plt.title('Топ категорій з прибутком вище середнього', fontsize=14, fontweight='bold')
+plt.xlabel('Категорії товарів', fontsize=11, labelpad=10)
+plt.ylabel('Профіт у млн $', fontsize=11, labelpad=10)
+plt.show()
