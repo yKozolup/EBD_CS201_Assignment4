@@ -28,4 +28,14 @@ for region in regional_tariffs:
     if regional_tariffs[region] == "N/A":
         regional_tariffs[region] = 0
 
-print(regional_tariffs)
+
+
+for transaction in global_sales:
+    tariff = transaction['region']
+    transaction['net_profit'] = transaction['revenue'] - (transaction['revenue'] * (regional_tariffs[tariff] / 100))
+
+columns = global_sales[0].keys()
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(global_sales)
