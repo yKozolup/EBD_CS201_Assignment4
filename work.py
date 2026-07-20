@@ -1,8 +1,11 @@
+from collections import Counter
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import csv
 import json
 
+from fontTools.merge.util import avg_int
 from unicodedata import category
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
@@ -49,3 +52,9 @@ for sale in list_of_dictionaries:
     if cat_name not in sum_net_profit:
         sum_net_profit[cat_name] = 0
     sum_net_profit[cat_name] += sale["net_profit"]
+
+avg_profit = sum(sum_net_profit.values()) / len(sum_net_profit)
+forsaken_profit = [i for i, u in sum_net_profit.items() if u > avg_profit]
+print(forsaken_profit)
+
+
