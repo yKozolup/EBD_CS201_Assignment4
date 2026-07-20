@@ -20,3 +20,6 @@ for region in tariffs:
         tariffs[region] = 0
     else:
         tariffs[region] = float(tariffs[region])
+for sale in sales_data:
+    tariff = tariffs[sale["region"]]
+    sale["net_profit"] = sale["revenue"] - (sale["revenue"] * (tariff / 100))
