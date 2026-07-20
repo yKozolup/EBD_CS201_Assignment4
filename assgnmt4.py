@@ -11,6 +11,22 @@ with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
 with open("regional_tariffs.json", "r", encoding="utf-8") as jsonfile:
     tariffs = json.load(jsonfile)
 
+for row in sales_data:
+    if row["quantity"] == "N/A":
+        row["quantity"] = 0
+    else:
+        row["quantity"] = int(row["quantity"])
+
+    if row["revenue"] == "N/A":
+        row["revenue"] = 0.0
+    else:
+        row["revenue"] = float(row["revenue"])
+
+for region in tariffs:
+    if tariffs[region] == "N/A":
+        tariffs[region] = 0.0
+    else:
+        tariffs[region] = float(tariffs[region])
 
 print(f"First note CSV {sales_data[0]}")
 print(f"Tariffs: {tariffs}")
