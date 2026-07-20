@@ -5,6 +5,7 @@ import json
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     list_of_dictionaries = list(csv.DictReader(csvfile))
+    print(list_of_dictionaries)
 
 with open("regional_tariffs.json", "r", encoding="utf-8") as jsonfile:
     regional_tariffs = json.load(jsonfile)
