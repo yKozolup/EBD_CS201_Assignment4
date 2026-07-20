@@ -55,6 +55,10 @@ for sale in list_of_dictionaries:
 
 avg_profit = sum(sum_net_profit.values()) / len(sum_net_profit)
 forsaken_profit = [i for i, u in sum_net_profit.items() if u > avg_profit]
-print(forsaken_profit)
+
+forsaken_profit1 = [(i, u) for i, u in sum_net_profit.items() if u > avg_profit]
+forsaken_profit1 = sorted(forsaken_profit1, key=lambda x: x[1], reverse=True)
+print(forsaken_profit1)
+
 
 
