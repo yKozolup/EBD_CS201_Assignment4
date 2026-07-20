@@ -27,3 +27,22 @@ with open("cleaned_sales_updated.csv", "w", newline="", encoding="utf-8") as fil
     writer = csv.DictWriter(file, fieldnames=sales_data[0].keys())
     writer.writeheader()
     writer.writerows(sales_data)
+category_profit = {}
+for sale in sales_data:
+    category = sale["product_category"]
+    if category in category_profit:
+        category_profit[category] += sale["net_profit"]
+    else:
+        category_profit[category] = sale["net_profit"]
+category_profit.values()
+suma = sum(category_profit.values())
+lenth = len(category_profit)
+average_profit = suma / lenth
+top_categories = dict(
+    filter(
+        lambda x: x[1] > average_profit,
+        category_profit.items()
+    )
+)
+print(top_categories)
+
