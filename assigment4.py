@@ -23,3 +23,7 @@ for region in tariffs:
 for sale in sales_data:
     tariff = tariffs[sale["region"]]
     sale["net_profit"] = sale["revenue"] - (sale["revenue"] * (tariff / 100))
+with open("cleaned_sales_updated.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=sales_data[0].keys())
+    writer.writeheader()
+    writer.writerows(sales_data)
