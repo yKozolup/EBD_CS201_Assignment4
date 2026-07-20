@@ -28,5 +28,13 @@ for region in tariffs:
     else:
         tariffs[region] = float(tariffs[region])
 
-print(f"First note CSV {sales_data[0]}")
+#Net profit calculations
+for row in sales_data:
+    tariff = tariffs[row["region"]]
+    net_profit = row["revenue"] - (row["revenue"] * (tariff/100))
+    row["net_profit"] = round(net_profit, 2)
+
+
+print(f"First note net_profit {sales_data[0]}")
+
 print(f"Tariffs: {tariffs}")
