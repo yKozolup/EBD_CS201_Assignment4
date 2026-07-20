@@ -45,4 +45,6 @@ top_categories = dict(
     )
 )
 print(top_categories)
+sorted_categories = dict(sorted(top_categories.items(), key=lambda x: x[1], reverse=True))
+print(sorted_categories)
 
