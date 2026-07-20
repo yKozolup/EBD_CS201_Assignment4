@@ -1,12 +1,7 @@
-from collections import Counter
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import csv
 import json
-
-from fontTools.merge.util import avg_int
-from unicodedata import category
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     list_of_dictionaries = list(csv.DictReader(csvfile))
@@ -58,7 +53,14 @@ forsaken_profit = [i for i, u in sum_net_profit.items() if u > avg_profit]
 
 forsaken_profit1 = [(i, u) for i, u in sum_net_profit.items() if u > avg_profit]
 forsaken_profit1 = sorted(forsaken_profit1, key=lambda x: x[1], reverse=True)
-print(forsaken_profit1)
+
+top_categories = dict(forsaken_profit1)
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(top_categories, file, ensure_ascii=False, indent=4)
+
+top_categories = pd.DataFrame(list(top_categories.items()), columns=["Category", "Net profit"])
+print(top_categories)
+
 
 
 
