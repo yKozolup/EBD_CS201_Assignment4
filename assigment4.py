@@ -4,3 +4,19 @@ with open("global_sales.csv", "r", encoding="utf-8") as sales_file:
     sales_data = list(csv.DictReader(sales_file))
 with open("regional_tariffs.json", "r", encoding="utf-8") as sales_file:
     tariffs = json.load(sales_file)
+for sale in sales_data:
+    if sale["quantity"] == "N/A":
+        sale["quantity"] = 0
+    else:
+        sale["quantity"] = int(sale["quantity"])
+
+    if sale["revenue"] == "N/A":
+        sale["revenue"] = 0
+    else:
+        sale["revenue"] = float(sale["revenue"])
+
+for region in tariffs:
+    if tariffs[region] == "N/A":
+        tariffs[region] = 0
+    else:
+        tariffs[region] = float(tariffs[region])
