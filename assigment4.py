@@ -1,8 +1,8 @@
 import csv
 import json
-with open("global_sales.csv", "r", encoding="utf-8") as sales_file:
+with open("global_sales.csv", "r") as sales_file:
     sales_data = list(csv.DictReader(sales_file))
-with open("regional_tariffs.json", "r", encoding="utf-8") as sales_file:
+with open("regional_tariffs.json", "r") as sales_file:
     tariffs = json.load(sales_file)
 for sale in sales_data:
     if sale["quantity"] == "N/A":
@@ -23,7 +23,7 @@ for region in tariffs:
 for sale in sales_data:
     tariff = tariffs[sale["region"]]
     sale["net_profit"] = sale["revenue"] - (sale["revenue"] * (tariff / 100))
-with open("cleaned_sales_updated.csv", "w", newline="", encoding="utf-8") as file:
+with open("cleaned_sales_updated.csv", "w", newline="") as file:
     writer = csv.DictWriter(file, fieldnames=sales_data[0].keys())
     writer.writeheader()
     writer.writerows(sales_data)
@@ -47,4 +47,9 @@ top_categories = dict(
 print(top_categories)
 sorted_categories = dict(sorted(top_categories.items(), key=lambda x: x[1], reverse=True))
 print(sorted_categories)
-
+import json
+with open("top_categories.json", "w") as file:
+    json.dump(sorted_categories, file)
+import pandas
+df = pandas.DataFrame(sorted_categories)
+print(df)
