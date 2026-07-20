@@ -34,6 +34,22 @@ for row in sales_data:
     net_profit = row["revenue"] - (row["revenue"] * (tariff/100))
     row["net_profit"] = round(net_profit, 2)
 
+#Saving the updated array
+with open("cleaned_sales_updated.csv", "w", newline="", encoding="utf-8") as csvfile:
+    fieldnames = [
+        "transaction_id",
+        "date",
+        "region",
+        "product_category",
+        "quantity",
+        "revenue",
+        "net_profit",
+    ]
+
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(sales_data)
+
 
 print(f"First note net_profit {sales_data[0]}")
 
