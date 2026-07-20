@@ -44,3 +44,7 @@ for d in data:
     category_profit[category]+=profit
 average_profit=sum(category_profit.values())/len(category_profit)
 top_categories={category: profit for category, profit in category_profit.items() if profit>average_profit}
+sorted_top_tuples=sorted(top_categories.items(), key=lambda i: i[1], reverse=True)
+sorted_top_categories=dict(sorted_top_tuples)
+with open('top_categories.json', 'w', encoding='utf-8') as file:
+    json.dump(sorted_top_categories, file, indent=4, ensure_ascii=False)
