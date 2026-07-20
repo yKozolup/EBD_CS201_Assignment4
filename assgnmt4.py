@@ -1,6 +1,8 @@
 import csv
 import json
 
+from unicodedata import category
+
 sales_data = []
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     reader = csv.DictReader(csvfile)
@@ -49,6 +51,22 @@ with open("cleaned_sales_updated.csv", "w", newline="", encoding="utf-8") as csv
     writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
     writer.writeheader()
     writer.writerows(sales_data)
+
+
+#Net profit for each category
+category_profit = {}
+for row in sales_data:
+    category = row["product_category"]
+    profit = row["net_profit"]
+
+    if category not in category_profit:
+        category_profit[category] = 0
+
+    category_profit[category] += profit
+
+print("Net profit for each category:")
+for category, profit in category_profit.items():
+    print(category, ":", round(profit, 2))
 
 
 print(f"First note net_profit {sales_data[0]}")
