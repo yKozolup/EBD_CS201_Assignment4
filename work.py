@@ -36,7 +36,7 @@ for region, tariff in regional_tariffs.items():
     else:
         regional_tariffs[region] = float(tariff)
 
-with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8",newline="") as file:
     writer = csv.DictWriter(file, list_of_dictionaries[0].keys())
     writer.writeheader()
     writer.writerows(list_of_dictionaries)
@@ -59,7 +59,14 @@ with open("top_categories.json", "w", encoding="utf-8") as file:
     json.dump(top_categories, file, ensure_ascii=False, indent=4)
 
 top_categories = pd.DataFrame(list(top_categories.items()), columns=["Category", "Net profit"])
-print(top_categories)
+
+plt.figure(figsize=(10, 6))
+plt.bar(top_categories["Category"], top_categories["Net profit"])
+plt.title("Top categories", fontsize=14)
+plt.xlabel("Category", fontsize=12)
+plt.ylabel("Net profit (in mln)", fontsize=12)
+plt.show()
+
 
 
 
