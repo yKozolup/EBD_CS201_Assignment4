@@ -29,3 +29,12 @@ for dicts in sales_list:
 # Оновлення даних: Пройдіться по списку продажів і розрахуйте для кожної транзакції нову колонку net_profit (чистий прибуток).
 # Формула: net_profit = revenue - (revenue * (tariff / 100))
 # Увага: Тариф беріть зі зчитаного JSON-файлу за ключем region.
+for dicts in sales_list:
+    region=dicts["region"]
+    revenue=dicts["revenue"]
+    tariff=data.get(region,0.0)
+    dicts["net_profit"]= round(revenue - (revenue * (tariff / 100)),2)
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=sales_list[0].keys())
+    writer.writeheader()
+    writer.writerows(sales_list)
