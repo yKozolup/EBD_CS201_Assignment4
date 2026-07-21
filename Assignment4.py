@@ -112,11 +112,10 @@ with open("top_categories.json", "w", encoding="UTF-8") as file:
     json.dump(top_categories, file, indent=4)
 
 
-
 # Візуалізація: Передайте ваш фінальний відфільтрований словник топ-категорій у Pandas DataFrame
 # (лише для гарного виведення на екран) та виведіть цю таблицю.
-
-
+dt = pd.DataFrame(top_categories.items(), columns=["category", "Net Profit"])
+print(dt)
 
 # Використовуючи Matplotlib, побудуйте базовий bar chart (стовпчасту діаграму),
 # яка відображає прибуток цих топ-категорій.
