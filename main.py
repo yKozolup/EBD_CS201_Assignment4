@@ -36,6 +36,12 @@ for column in sales_data:
     net_profit=revenue - (revenue * (tariff / 100))
     column["net_profit"]=round(net_profit,3)
 
+column_names=list(sales_data[0].keys())
+with open("clean_updated.csv", "w", encoding="UTF-8", newline="") as f:
+    writer = csv.DictWriter(f, column_names)
+    writer.writeheader()
+    writer.writerows(sales_data)
+
 
 
 
