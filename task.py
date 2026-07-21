@@ -44,11 +44,12 @@ average_profit = sum(category_profit.values()) / len(category_profit)
 above_average = {
     category: profit for category, profit in category_profit.items() if profit > average_profit
 }
-
 # print(above_average)
 
 sorted_categories = sorted(above_average.items(), key=lambda item: item[1],
                            reverse=True
 )
-
 # print(sorted_categories)
+
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(sorted_categories, file, indent=4)
