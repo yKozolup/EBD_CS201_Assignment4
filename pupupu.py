@@ -38,3 +38,23 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
     writer = csv.DictWriter(file, fieldnames=sales_list[0].keys())
     writer.writeheader()
     writer.writerows(sales_list)
+
+
+# Аналітика (Новий масив даних): Створіть новий порожній словник. Пройдіться по оновлених продажах
+# і підрахуйте сумарний чистий прибуток (net_profit) для кожної категорії товарів (product_category).
+new_sales_dict = {}
+for i in sales_list:
+    if i["product_category"] not in new_sales_dict:
+        new_sales_dict[i["product_category"]] = 0.0
+    new_sales_dict[i["product_category"]]+=i["net_profit"]
+new_sales_dict = {category: round(net_profit, 2) for category,net_profit in new_sales_dict.items()}
+
+# Розрахуйте середній прибуток серед усіх категорій. Використовуючи базову функцію filter (або list comprehension),
+# залиште лише ті категорії, прибуток яких більший за середній.
+average_profit= sum(new_sales_dict.values()) / len(new_sales_dict)
+updated_dict={category:net_profit for category, net_profit in new_sales_dict.items() if net_profit>average_profit}
+
+# Відсортуйте успішні категорії за спаданням прибутку (використайте функцію sorted або метод sort).
+sorted_dict= dict(sorted(updated_dict.items(), key=lambda data: data[1], reverse=True))
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(sorted_dict, file, indent=4)
