@@ -1,6 +1,7 @@
 import csv
 import json
 import pandas as pd
+import matplotlib.pyplot as plt
 
 with open("global_sales.csv", "r", encoding="utf-8") as file:
     reader = csv.DictReader(file)
@@ -60,4 +61,13 @@ df = pd.DataFrame(
     columns=["Product Category", "Net Profit"]
 )
 
-print(df)
+# print(df)
+
+colors = ["#FF1493", "#FF69B4", "#FFB6C1", "pink"]
+plt.figure(figsize=(12, 8))
+plt.bar(df["Product Category"], df["Net Profit"], color = colors)
+plt.title("Net Profit of Top Product Categories")
+plt.xlabel("Product Category")
+plt.ylabel("Net Profit")
+
+plt.show()
