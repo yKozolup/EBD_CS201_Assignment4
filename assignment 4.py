@@ -1,6 +1,15 @@
 import csv
 import json
 
+with open("regional_tariffs.json", "r", encoding="utf-8") as file:
+    regional_tariffs = json.load(file)
+    for region in regional_tariffs:
+        if regional_tariffs[region] == "N/A":
+            regional_tariffs[region] = 0
+        else:
+            regional_tariffs[region]= float(regional_tariffs[region])
+    print(regional_tariffs)
+
 with open("global_sales.csv", "r", encoding="utf-8") as file:
     reader = list(csv.DictReader(file))
     for row in reader:
@@ -13,13 +22,6 @@ with open("global_sales.csv", "r", encoding="utf-8") as file:
             row["revenue"] = 0
         else:
             row["revenue"] = float(row["revenue"])
-    print(reader)
 
-with open("regional_tariffs.json", "r", encoding="utf-8") as file:
-    regional_tariffs = json.load(file)
-    for region in regional_tariffs:
-        if regional_tariffs[region] == "N/A":
-            regional_tariffs[region] = 0
-        else:
-            regional_tariffs[region]= float(regional_tariffs[region])
-    print(regional_tariffs)
+        row["net_profit"] = row["revenue"] - (row["revenue"] * (regional_tariffs[row["region"]] / 100))
+    print(reader)
