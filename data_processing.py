@@ -32,3 +32,12 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=columns)
     writer.writeheader()
     writer.writerows(csv_datalist)
+
+category_profit = {}
+for sale in csv_datalist:
+    category = sale["product_category"]
+    if category not in category_profit:
+        category_profit[category] = 0
+    category_profit[category] += sale["net_profit"]
+
+print(category_profit)
