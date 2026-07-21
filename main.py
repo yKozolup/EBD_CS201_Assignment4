@@ -53,5 +53,10 @@ for column in sales_data:
     for category in product_category:
         product_category[category]=round(product_category[category],3)
 
+total_net_profit=sum(product_category[category] for category in product_category)
+categories_amount=len(product_category)
+average_profit=round(total_net_profit/categories_amount,3)
 
-
+filtered_list=[(category, profit) for category, profit in product_category.items() if profit>average_profit]
+filtered_list.sort(key=lambda x: x[1], reverse=True)
+top_categories=dict(filtered_list)
