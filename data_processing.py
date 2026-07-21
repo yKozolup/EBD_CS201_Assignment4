@@ -2,7 +2,7 @@ import csv
 import json
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
-    csv_datalist = csv.DictReader(csvfile)
+    csv_datalist = list(csv.DictReader(csvfile))
 
 with open("regional_tariffs.json", "r", encoding="utf-8") as jsonfile:
     json_dict = json.load(jsonfile)
@@ -18,8 +18,8 @@ for sale in csv_datalist:
 
 for region, tariff in json_dict.items():
     if tariff == "N/A":
-        json_dict["tariff"] = 0
-    json_dict["tariff"] = float(json_dict["tariff"])
+        json_dict[region] = 0
+    json_dict[region] = float(json_dict[region])
 
 for sale in csv_datalist:
     region = sale["region"]
@@ -28,4 +28,7 @@ for sale in csv_datalist:
     sale["net_profit"] = revenue - (revenue * (tariff/100))
 
 with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as f:
-
+    columns = ["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"]
+    writer = csv.DictWriter(f, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(csv_datalist)
