@@ -1,7 +1,8 @@
 import csv
 import json
+import pandas as pd
+import matplotlib.pyplot as plt
 
-from unicodedata import category
 
 sales_data = []
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
@@ -71,6 +72,30 @@ print(f"Average profit: {avg_profit:.2f}")
 filtered_categories = [(category, profit) for category, profit in category_profit.items() if profit > avg_profit]
 sorted_categories = sorted(filtered_categories, key=lambda x: x[1], reverse=True)
 top_categories = dict(sorted_categories)
+
+#Creating a jsonfile with top categories
+with open("top_categories.json", "w", encoding="utf-8") as jsonfile:
+    json.dump(top_categories, jsonfile, indent=4, ensure_ascii=False)
+
+#Final filtered dictionary in pandas dataframe
+df = pd.DataFrame(
+    list(top_categories.items()),
+    columns=["product category", "net profit"],
+)
+print(f"top categories table: {df}")
+plt.figure(figsize=(10, 6))
+plt.bar(df["product category"], df["net profit"], color=["#5DADE2", "#58D68D", "#F5B041", "#AF7AC5"])
+plt.title("Top product categories by net profit", fontsize=14)
+plt.xlabel("category", fontsize=12)
+plt.ylabel("net profit", fontsize=12)
+plt.xticks(rotation=45)
+plt.grid(axis="y", linestyle="--", alpha=0.7)
+plt.tight_layout()
+plt.ticklabel_format(style='plain', axis='y')
+plt.show()
+
+
+
 print("Top categories by profit:")
 for category, profit in top_categories.items():
     print(f"{category}: {profit:.2f}")
