@@ -29,6 +29,14 @@ for column in sales_data:
     else:
         column["revenue"]=float(column["revenue"])
 
+for column in sales_data:
+    region=column["region"]
+    revenue=column["revenue"]
+    tariff=regional_tariffs.get(region, 0.0)
+    net_profit=revenue - (revenue * (tariff / 100))
+    column["net_profit"]=round(net_profit,3)
+
+
 
 
 
