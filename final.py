@@ -28,3 +28,17 @@ def clean_sales(sales):
         row["quantity"] = clean_number(row["quantity"])
         row["revenue"] = clean_number(row["revenue"])
     return sales
+
+def add_net_profit(sales, tariffs):
+    for row in sales:
+        tariff = tariffs.get(row["region"], 0)
+        revenue = row["revenue"]
+        row["net_profit"] = round(revenue - (revenue * (tariff / 100)), 2)
+    return sales
+
+def write_cleaned_sales(sales, path):
+    fieldnames = list(sales[0].keys())
+    with open(path, "w", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(sales)
