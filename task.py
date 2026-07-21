@@ -38,4 +38,17 @@ for row in data_gs:
     category = row["product_category"]
     profit = row["net_profit"]
     category_profit[category] = round(category_profit.get(category, 0) + profit, 2)
-print(category_profit)
+# print(category_profit)
+
+average_profit = sum(category_profit.values()) / len(category_profit)
+above_average = {
+    category: profit for category, profit in category_profit.items() if profit > average_profit
+}
+
+# print(above_average)
+
+sorted_categories = sorted(above_average.items(), key=lambda item: item[1],
+                           reverse=True
+)
+
+# print(sorted_categories)
