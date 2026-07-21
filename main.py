@@ -73,7 +73,7 @@ print(df)
 high_profit = dict(high_profit)
 plt.bar(high_profit.keys(), high_profit.values(), width=0.8, align='center')
 
-plt.title("Топ категорії за прибутком")
+plt.title("Топ категорій за прибутком")
 plt.xlabel("Категорія")
 plt.ylabel("Прибуток")
 
