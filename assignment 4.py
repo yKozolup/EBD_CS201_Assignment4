@@ -23,5 +23,9 @@ with open("global_sales.csv", "r", encoding="utf-8") as file:
         else:
             row["revenue"] = float(row["revenue"])
 
-        row["net_profit"] = row["revenue"] - (row["revenue"] * (regional_tariffs[row["region"]] / 100))
-    print(reader)
+        row["net_profit"] = round(row["revenue"] - (row["revenue"] * (regional_tariffs[row["region"]] / 100)),2)
+
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"])
+    writer.writeheader()
+    writer.writerows(reader)
