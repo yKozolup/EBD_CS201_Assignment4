@@ -27,7 +27,7 @@ for sale in csv_datalist:
     revenue = sale["revenue"]
     sale["net_profit"] = revenue - (revenue * (tariff/100))
 
-with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as f:
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as f:
     columns = ["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"]
     writer = csv.DictWriter(f, fieldnames=columns)
     writer.writeheader()
