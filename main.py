@@ -37,7 +37,7 @@ for column in sales_data:
     column["net_profit"]=round(net_profit,3)
 
 column_names=list(sales_data[0].keys())
-with open("clean_updated.csv", "w", encoding="UTF-8", newline="") as f:
+with open("cleaned_sales_updated.csv", "w", encoding="UTF-8", newline="") as f:
     writer = csv.DictWriter(f, column_names)
     writer.writeheader()
     writer.writerows(sales_data)
@@ -68,3 +68,14 @@ with open ("top_categories.json", "w", encoding="UTF-8") as f:
 data_frame=pd.DataFrame(list(top_categories.items()),columns=['Product Category', 'Net Profit'])
 print(data_frame)
 print(f"Середній прибуток по категоріях: {round(average_profit,3)}")
+
+categories_list=list(top_categories.keys())
+profits_list=list(top_categories.values())
+fig,ax=plt.subplots(figsize=(10,6))
+ax.bar(categories_list,profits_list,label="Чистий прибуток")
+ax.set_title("Чистий прибуток топ-категорій", fontsize=16,color="green")
+ax.set_xlabel("Категорія", fontsize=12)
+ax.set_ylabel("Чистий прибуток (в мільйонах доларів США)", fontsize=12)
+ax.grid(True)
+ax.legend(loc="upper right")
+plt.show()
