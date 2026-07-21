@@ -29,7 +29,7 @@ for region in regional_tariffs:
         regional_tariffs[region] = 0
 
 
-
+# підрахунок net_profit та запис нового масиву у файл
 for transaction in global_sales:
     tariff = transaction['region']
     transaction['net_profit'] = transaction['revenue'] - (transaction['revenue'] * (regional_tariffs[tariff] / 100))
@@ -39,3 +39,25 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as fil
     writer = csv.DictWriter(file, fieldnames=columns)
     writer.writeheader()
     writer.writerows(global_sales)
+
+
+#підрахунок прибутку за категоріями, середнє, фільтрація, сортування
+sum_net_profit = {}
+
+for purchase in global_sales:
+    try :
+        sum_net_profit[purchase['product_category']] += purchase['net_profit']
+    except KeyError:
+        sum_net_profit[purchase['product_category']] = purchase['net_profit']
+
+
+
+average_profit = sum(sum_net_profit.values()) / len(sum_net_profit)
+print(sum_net_profit)
+high_profit = list(filter(lambda item: item[1] > average_profit, sum_net_profit.items()))
+print(high_profit)
+high_profit = sorted(high_profit, reverse = True)
+
+
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(high_profit, file, indent=4)
