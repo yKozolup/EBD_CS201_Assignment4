@@ -12,18 +12,20 @@ for sale in csv_datalist:
         sale["quantity"] = 0
     if sale["revenue"] == "N/A":
         sale["revenue"] = 0
-sale["quantity"] = int(sale["quantity"])
-sale["revenue"] = float(sale["revenue"])
+    sale["quantity"] = int(sale["quantity"])
+    sale["revenue"] = float(sale["revenue"])
 
 
 for region, tariff in json_dict.items():
     if tariff == "N/A":
         json_dict["tariff"] = 0
-json_dict["tariff"] = float(json_dict["tariff"])
+    json_dict["tariff"] = float(json_dict["tariff"])
 
 for sale in csv_datalist:
     region = sale["region"]
     tariff = json_dict[region]
     revenue = sale["revenue"]
     sale["net_profit"] = revenue - (revenue * (tariff/100))
+
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as f:
 
