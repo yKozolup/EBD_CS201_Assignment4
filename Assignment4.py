@@ -87,14 +87,29 @@ for sale in sales:
     current_profit = current_profit + sale["net_profit"]
     category_profit[category] = current_profit
 
+
+
 # Розрахуйте середній прибуток серед усіх категорій.
 # Використовуючи базову функцію filter (або list comprehension),
 # залиште лише ті категорії, прибуток яких більший за середній.
+
+# середній прибуток:
+sum_profit = 0
+for category in category_profit:
+    sum_profit = sum_profit + category_profit[category]
+average_profit = sum_profit / len(category_profit)
+
+# ств новий словник
+top_categories = {}
+# фільтрація
+top_categories = dict(filter(lambda x: x[1] > average_profit, category_profit.items()))
 # Відсортуйте успішні категорії за спаданням прибутку (використайте функцію sorted або метод sort).
-
-
+# від найбільшого до найменшого за це відповідає reverse=True
+top_categories = dict(sorted(top_categories.items(), key=lambda x: x[1], reverse=True))
 
 # Збережіть цей принципово новий, агрегований набір даних у файл top_categories.json.
+with open("top_categories.json", "w", encoding="UTF-8") as file:
+    json.dump(top_categories, file, indent=4)
 
 
 
