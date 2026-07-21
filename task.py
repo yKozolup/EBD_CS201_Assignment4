@@ -32,3 +32,10 @@ with open("cleaned_sales_updated.csv", "w", newline="", encoding="utf-8") as fil
     writer = csv.DictWriter(file, fieldnames=data_gs[0].keys())
     writer.writeheader()
     writer.writerows(data_gs)
+
+category_profit = {}
+for row in data_gs:
+    category = row["product_category"]
+    profit = row["net_profit"]
+    category_profit[category] = round(category_profit.get(category, 0) + profit, 2)
+print(category_profit)
