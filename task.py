@@ -1,5 +1,6 @@
 import csv
 import json
+import pandas as pd
 
 with open("global_sales.csv", "r", encoding="utf-8") as file:
     reader = csv.DictReader(file)
@@ -53,3 +54,10 @@ sorted_categories = sorted(above_average.items(), key=lambda item: item[1],
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
     json.dump(sorted_categories, file, indent=4)
+
+df = pd.DataFrame(
+    sorted_categories,
+    columns=["Product Category", "Net Profit"]
+)
+
+print(df)
