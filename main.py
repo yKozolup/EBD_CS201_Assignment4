@@ -53,10 +53,10 @@ for purchase in global_sales:
 
 
 average_profit = sum(sum_net_profit.values()) / len(sum_net_profit)
-print(sum_net_profit)
-high_profit = list(filter(lambda item: item[1] > average_profit, sum_net_profit.items()))
-print(high_profit)
-high_profit = sorted(high_profit, reverse = True)
+
+high_profit = filter(lambda item: item[1] > average_profit, sum_net_profit.items())
+
+high_profit = dict(sorted(high_profit, key = lambda item: item[1], reverse = True))
 
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
