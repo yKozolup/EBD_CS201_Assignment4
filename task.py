@@ -5,6 +5,21 @@ with open("global_sales.csv", "r", encoding="utf-8") as file:
     reader = csv.DictReader(file)
     data_gs = list(reader)
 
-
 with open("regional_tariffs.json", "r", encoding="utf-8") as file:
     data_rf = json.load(file)
+
+for row in data_gs:
+    if row["revenue"] == "N/A":
+        row["revenue"] = 0
+    else:
+        row["revenue"] = float(row["revenue"])
+    if row["quantity"] == "N/A":
+        row["quantity"] = 0
+    else:
+        row["quantity"] = int(row["quantity"])
+for key in data_rf:
+    if data_rf[key] == "N/A":
+        data_rf[key] = 0
+    else:
+        data_rf[key] = float(data_rf[key])
+
