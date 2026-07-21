@@ -60,3 +60,6 @@ average_profit=round(total_net_profit/categories_amount,3)
 filtered_list=[(category, profit) for category, profit in product_category.items() if profit>average_profit]
 filtered_list.sort(key=lambda x: x[1], reverse=True)
 top_categories=dict(filtered_list)
+
+with open ("top_categories.json", "w", encoding="UTF-8") as f:
+    json.dump(top_categories, f, ascii=False, indent=4)
