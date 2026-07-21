@@ -50,8 +50,9 @@ for column in sales_data:
         product_category[category]=product_category[category]+profit
     else:
         product_category[category]=profit
-    for category in product_category:
-        product_category[category]=round(product_category[category],3)
+for category in product_category:
+    product_category[category] = round(product_category[category], 3)
+
 
 total_net_profit=sum(product_category[category] for category in product_category)
 categories_amount=len(product_category)
@@ -62,4 +63,8 @@ filtered_list.sort(key=lambda x: x[1], reverse=True)
 top_categories=dict(filtered_list)
 
 with open ("top_categories.json", "w", encoding="UTF-8") as f:
-    json.dump(top_categories, f, ascii=False, indent=4)
+    json.dump(top_categories, f, ensure_ascii=False, indent=4)
+
+data_frame=pd.DataFrame(list(top_categories.items()),columns=['Product Category', 'Net Profit'])
+print(data_frame)
+print(f"Середній прибуток по категоріях: {round(average_profit,3)}")
