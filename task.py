@@ -23,3 +23,12 @@ for key in data_rf:
     else:
         data_rf[key] = float(data_rf[key])
 
+for row in data_gs:
+    tariff = data_rf[row["region"]]
+    row["net_profit"] = row["revenue"] - (row["revenue"] * (tariff / 100))
+    row["net_profit"] = round(row["net_profit"], 2)
+
+with open("cleaned_sales_updated.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=data_gs[0].keys())
+    writer.writeheader()
+    writer.writerows(data_gs)
