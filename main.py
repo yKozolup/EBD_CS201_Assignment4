@@ -42,7 +42,16 @@ with open("clean_updated.csv", "w", encoding="UTF-8", newline="") as f:
     writer.writeheader()
     writer.writerows(sales_data)
 
-
+product_category={}
+for column in sales_data:
+    profit=column["net_profit"]
+    category=column["product_category"]
+    if category in product_category:
+        product_category[category]=product_category[category]+profit
+    else:
+        product_category[category]=profit
+    for category in product_category:
+        product_category[category]=round(product_category[category],3)
 
 
 
