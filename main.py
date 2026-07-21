@@ -1,5 +1,7 @@
 import csv
 import json
+import pandas as pd
+import matplotlib.pyplot as plt
 
 
 global_sales = []
@@ -54,10 +56,26 @@ for purchase in global_sales:
 
 average_profit = sum(sum_net_profit.values()) / len(sum_net_profit)
 
-high_profit = filter(lambda item: item[1] > average_profit, sum_net_profit.items())
+high_profit = dict(filter(lambda item: item[1] > average_profit, sum_net_profit.items()))
 
-high_profit = dict(sorted(high_profit, key = lambda item: item[1], reverse = True))
+high_profit = sorted(high_profit.items(), key = lambda item: item[1], reverse = True)
 
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
-    json.dump(high_profit, file, indent=4)
+    json.dump(dict(high_profit), file, indent=4)
+
+
+#Візуалізація
+
+df = pd.DataFrame(high_profit, columns=['Category', 'Net Profit'])
+print(df)
+
+high_profit = dict(high_profit)
+plt.bar(high_profit.keys(), high_profit.values(), width=0.8, align='center')
+
+plt.title("Топ категорії за прибутком")
+plt.xlabel("Категорія")
+plt.ylabel("Прибуток")
+
+
+plt.show()
