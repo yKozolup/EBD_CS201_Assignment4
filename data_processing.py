@@ -1,5 +1,6 @@
 import csv
 import json
+import pandas as pd
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     csv_datalist = list(csv.DictReader(csvfile))
@@ -39,5 +40,8 @@ for sale in csv_datalist:
     if category not in category_profit:
         category_profit[category] = 0
     category_profit[category] += sale["net_profit"]
+
+for category in category_profit:
+    category_profit[category] = round(category_profit[category], 2)
 
 print(category_profit)
