@@ -45,3 +45,6 @@ print(successful_categories)
 
 sort_successful_categories = sorted(successful_categories, key=lambda x: x[1], reverse=True)
 print(sort_successful_categories)
+
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(sort_successful_categories, file, indent=1)
