@@ -16,4 +16,8 @@ for region in regional_tariffs:
         regional_tariffs[region]=0
 for transaction in global_sales:
     transaction["net_profit"] = transaction["revenue"] - (transaction["revenue"]*regional_tariffs[transaction["region"]]/100)
-    
+with open("global_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
+    columns = list(global_sales[0].keys())
+    writer = csv.DictWriter(file, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(global_sales)
