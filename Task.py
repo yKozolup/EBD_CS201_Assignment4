@@ -27,5 +27,10 @@ for row in sales_data:
     revenue = row["revenue"]
     net_profit = revenue - (revenue * (tariff/100))
     row["net_profit"] = round(net_profit, 2)
+names = list(sales_data[0].keys())
+with open("clean.csv", "w", newline="",  encoding="utf-8") as f:
+    writer = csv.DictWriter(f, names)
+    writer.writeheader()
+    writer.writerows(sales_data)
 
 
