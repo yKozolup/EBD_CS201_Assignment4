@@ -69,3 +69,35 @@ def save_sales_csv(sales, filepath):
         writer.writeheader()
         writer.writerows(sales)
 
+def aggregate_profit_by_category(sales):
+    category_profit = {}
+    for row in sales:
+        category = row["product_category"]
+        profit = row["net_profit"]
+        if category in category_profit:
+            category_profit[category] += profit
+        else:
+            category_profit[category] = profit
+
+    category_profit = {cat: round(val, 2) for cat, val in category_profit.items()}
+    return category_profit
+
+
+def filter_top_categories(category_profit):
+    # use filter and sorted like teacher want, no external library here
+    values = list(category_profit.values())
+    average_profit = sum(values) / len(values) if values else 0
+
+    top_items = list(
+        filter(lambda item: item[1] > average_profit, category_profit.items())
+    )
+
+    top_items_sorted = sorted(top_items, key=lambda item: item[1], reverse=True)
+
+    top_categories = {cat: profit for cat, profit in top_items_sorted}
+    return top_categories, average_profit
+
+
+def save_top_categories_json(top_categories, filepath):
+    with open(filepath, mode="w", encoding="utf-8") as f:
+        json.dump(top_categories, f, ensure_ascii=False, indent=4)
