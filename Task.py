@@ -7,6 +7,19 @@ with open("global_sales.csv", "r", encoding="utf-8") as f:
         sales_data.append(row)
 with open("regional_tariffs.json", "r", encoding="utf-8") as f:
     regional_tariffs = json.load(f)
-
+for tariff, region in regional_tariffs.items():
+    if tariff == "N/A" or tariff is None:
+       regional_tariffs[tariff] = 0.0
+    else:
+        regional_tariffs[tariff] = float(tariff)
+    for row in sales_data:
+        if row["quantity"] == "N/A" or row["quantity"] is None:
+            row["quantity"] = 0.0
+        else:
+            row["quantity"] = int(row["quantity"])
+    if row("revenue") == "N/A" or row("revenue") is None:
+        row["revenue"] = 0.0
+    else:
+        row["revenue"] = float(row("revenue"))
 
 
