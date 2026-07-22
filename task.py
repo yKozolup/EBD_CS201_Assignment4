@@ -131,3 +131,27 @@ def display_and_plot(top_categories):
     plt.tight_layout()
     plt.savefig("top_categories_chart.png", dpi=150)
     plt.show()
+
+def main():
+    sales_raw = read_sales_csv("global_sales.csv")
+    tariffs_raw = read_tariffs_json("regional_tariffs.json")
+
+    sales_clean = clean_sales(sales_raw)
+    tariffs_clean = clean_tariffs(tariffs_raw)
+
+    sales_updated = calculate_net_profit(sales_clean, tariffs_clean)
+    save_sales_csv(sales_updated, "cleaned_sales_updated.csv")
+    print(f"Saved {len(sales_updated)} transactions to cleaned_sales_updated.csv")
+
+    category_profit = aggregate_profit_by_category(sales_updated)
+    top_categories, average_profit = filter_top_categories(category_profit)
+    print(f"\nAverage profit per category: {round(average_profit, 2)}")
+
+    save_top_categories_json(top_categories, "top_categories.json")
+    print(f"Saved {len(top_categories)} top categories to top_categories.json")
+
+    display_and_plot(top_categories)
+
+
+if __name__ == "__main__":
+    main()
