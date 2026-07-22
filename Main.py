@@ -25,8 +25,20 @@ for row in sales:
 
 for region, tariff in tariffs.items():
     tariffs["region"] = clean_data(tariff)
-    
 
 
+for row in sales:
+    region = row["region"]
+    revenue = row["revenue"]
 
+tariff = tariffs.get(region)
+net_profit = revenue - (revenue * tariff/100)
+row["net_profit"] = net_profit
+
+with open("clean_sales_updated.csv", "w", encoding="utf-8") as file:
+fieldnames = sales[0].keys()
+writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+writer.writeheader()
+writer.writerows(sales)
 
