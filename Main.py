@@ -10,6 +10,7 @@ with open('global_sales.csv', 'r') as file:
 
     header = csvshka.fieldnames
     header.append('net_profit')
+
     for row in csvshka:
         if row['revenue']=='N/A':
             row['revenue']=0
@@ -23,12 +24,29 @@ with open('global_sales.csv', 'r') as file:
             tariff=float(regional_tariffs[row['region']])
         row['net_profit']=round(row['revenue']*(1-tariff/100),2)
         global_sales.append(row)
-print(global_sales)
 
 with open('cleaned_sales_updated.csv', 'w',newline='') as file:
     writer = csv.DictWriter(file, fieldnames=header)
     writer.writeheader()
     writer.writerows(global_sales)
 
+
+category_data = []
+ne_konchena_csvshka=[]
+with open('cleaned_sales_updated.csv', 'r') as file:
+    csvshka = csv.DictReader(file)
+    for row in csvshka:
+        ne_konchena_csvshka.append(row)
+cvuc=[]
+for row in ne_konchena_csvshka:
+    if row['product_category'] not in cvuc:
+        cvuc.append(row['product_category'])
+for c in cvuc:
+    yay={
+        'category':c,
+        'net_profit':sum(float(row['net_profit']) for row in ne_konchena_csvshka if row['product_category']==c)
+    }
+    category_data.append(yay)
+print(category_data)
 
 
