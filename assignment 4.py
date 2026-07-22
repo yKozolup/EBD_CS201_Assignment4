@@ -1,6 +1,7 @@
 import csv
 import json
 import pandas as pd
+import matplotlib.pyplot as plt
 
 with open("regional_tariffs.json", "r", encoding="utf-8") as file:
     regional_tariffs = json.load(file)
@@ -52,6 +53,13 @@ with open("top_categories.json", "w", encoding="utf-8") as file:
 
 df = pd.DataFrame(sort_successful_categories.items(), columns=["category", "net_profit"])
 print(df)
+
+plt.figure(figsize=(10, 5))
+plt.bar(df["category"], df["net_profit"], color="green")
+plt.xlabel("Category")
+plt.ylabel("Net Profit")
+plt.title("Сумарний дохід кожної успішної категорії")
+plt.show()
 
 
 
