@@ -47,6 +47,7 @@ for c in cvuc:
         'net_profit':sum(float(row['net_profit']) for row in ne_konchena_csvshka if row['product_category']==c)
     }
     category_data.append(yay)
-print(category_data)
 
+filtered_category_data = [c for c in category_data if c['net_profit']>sum(j['net_profit'] for j in category_data)/len(category_data)]
+print(filtered_category_data)
 
