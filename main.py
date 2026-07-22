@@ -1,5 +1,6 @@
 import json
 import csv
+import pandas as pd
 
 with open('regional_tariffs.json', 'r', encoding='utf8') as file:
     dictionary = json.load(file)
@@ -61,3 +62,7 @@ sorted_new_net_ptofit = dict(sorted_new_net_ptofit)
 
 with open('top_categories.json', 'w', encoding='utf8') as file:
     json.dump(sorted_new_net_ptofit, file, indent=4)
+
+
+df = pd.DataFrame(sorted_new_net_ptofit.items(), columns=['Category', 'Net profit'])
+print(df)
