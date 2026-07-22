@@ -42,3 +42,6 @@ average_profit = sum(list(net_profit_category_sum.values())) / len(list(net_prof
 print(average_profit)
 successful_categories = [(category, net_profit_sum) for category, net_profit_sum in net_profit_category_sum.items() if net_profit_sum > average_profit]
 print(successful_categories)
+
+sort_successful_categories = sorted(successful_categories, key=lambda x: x[1], reverse=True)
+print(sort_successful_categories)
