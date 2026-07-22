@@ -101,3 +101,33 @@ def filter_top_categories(category_profit):
 def save_top_categories_json(top_categories, filepath):
     with open(filepath, mode="w", encoding="utf-8") as f:
         json.dump(top_categories, f, ensure_ascii=False, indent=4)
+
+def display_and_plot(top_categories):
+    # pandas only for showing table nice, matplotlib for the chart
+    import pandas as pd
+    import matplotlib.pyplot as plt
+
+    df = pd.DataFrame(
+        list(top_categories.items()),
+        columns=["product_category", "net_profit"]
+    )
+    print("\nTop categories by net profit:")
+    print(df.to_string(index=False))
+
+    plt.figure(figsize=(9, 6))
+    bars = plt.bar(df["product_category"], df["net_profit"], color="#4C72B0")
+
+    plt.title("Top product categories by net profit")
+    plt.xlabel("Product category")
+    plt.ylabel("Net profit")
+    plt.xticks(rotation=30, ha="right")
+    plt.grid(axis="y", linestyle="--", alpha=0.5)
+
+    for bar in bars:
+        height = bar.get_height()
+        plt.text(bar.get_x() + bar.get_width() / 2, height,
+                  f"{height:,.0f}", ha="center", va="bottom", fontsize=9)
+
+    plt.tight_layout()
+    plt.savefig("top_categories_chart.png", dpi=150)
+    plt.show()
