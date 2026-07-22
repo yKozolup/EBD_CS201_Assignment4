@@ -9,8 +9,11 @@ for transaction in global_sales:
         transaction["quantity"]=0
     if transaction["revenue"]=="N/A":
         transaction["revenue"]=0
-transaction["revenue"]=float(transaction["revenue"])
-transaction["quantity"]=float(transaction["quantity"])
+    transaction["revenue"]=(float(transaction["revenue"]))
+    transaction["quantity"]=float(transaction["quantity"])
 for region in regional_tariffs:
     if regional_tariffs[region]=="N/A":
         regional_tariffs[region]=0
+for transaction in global_sales:
+    transaction["net_profit"] = transaction["revenue"] - (transaction["revenue"]*regional_tariffs[transaction["region"]]/100)
+    
