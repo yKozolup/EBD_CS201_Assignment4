@@ -46,3 +46,26 @@ def clean_tariffs(tariffs):
         else:
             cleaned[region] = float(tariff)
     return cleaned
+
+def calculate_net_profit(sales, tariffs):
+    updated_sales = []
+    for row in sales:
+        new_row = dict(row)
+        region = new_row.get("region")
+        tariff = tariffs.get(region, 0.0)
+        revenue = new_row["revenue"]
+        net_profit = revenue - (revenue * (tariff / 100))
+        new_row["net_profit"] = round(net_profit, 2)
+        updated_sales.append(new_row)
+    return updated_sales
+
+
+def save_sales_csv(sales, filepath):
+    if not sales:
+        return
+    fieldnames = list(sales[0].keys())
+    with open(filepath, mode="w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(sales)
+
