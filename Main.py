@@ -1,5 +1,7 @@
 import csv
 import json
+import pandas as pd
+import matplotlib.pyplot as plt
 
 with open('regional_tariffs.json','r') as file:
     regional_tariffs = json.load(file)
@@ -55,4 +57,8 @@ print(sorted_category_data)
 with open('top_categories.json', 'w') as file:
     json.dump(sorted_category_data, file, indent=4)
 
+df=pd.DataFrame(sorted_category_data)
+print(df)
 
+fd=plt.bar(df['category'],df['net_profit'])
+plt.show()
