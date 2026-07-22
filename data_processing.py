@@ -1,6 +1,5 @@
 import csv
 import json
-import pandas as pd
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     csv_datalist = list(csv.DictReader(csvfile))
@@ -27,6 +26,7 @@ for sale in csv_datalist:
     tariff = json_dict[region]
     revenue = sale["revenue"]
     sale["net_profit"] = revenue - (revenue * (tariff/100))
+    sale["net_profit"] = round(sale["net_profit"], 2)
 
 with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as f:
     columns = ["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"]
@@ -44,4 +44,12 @@ for sale in csv_datalist:
 for category in category_profit:
     category_profit[category] = round(category_profit[category], 2)
 
-print(category_profit)
+# print(category_profit)
+
+average_profit = sum(category_profit.values()) / len(category_profit)
+# print(average_profit)
+
+categories_above_average = [category for category, profit in category_profit.items() if profit > average_profit]
+# print(categories_above_average)
+
+
