@@ -40,3 +40,23 @@ with open("cleaned_sales_updated.csv", "w", newline="") as file:
     writer.writeheader()
     for row in sales:
         writer.writerow(row)
+
+category_profit = {}
+for row in sales:
+    category = row["product_category"]
+    if category not in category_profit:
+        category_profit[category] = 0.0
+    category_profit[category] += row["net_profit"]
+
+for category in category_profit:
+    category_profit[category] = round(category_profit[category], 2)
+
+values = list(category_profit.values())
+average_profit = sum(values)/len(values)
+
+top_categories = dict(filter(lambda x: x[1] > average_profit, category_profit.items()))
+
+top_categories = dict(sorted(top_categories.items(), key=lambda x: x[1], reverse=True))
+
+with open("top_categories.json", "w") as file:
+    json.dump(top_categories, file, indent=4)
