@@ -11,23 +11,27 @@ with open("global_sales.csv", "r", encoding="utf-8") as f:
         sales_data.append(row)
 with open("regional_tariffs.json", "r", encoding="utf-8") as f:
     regional_tariffs = json.load(f)
-for tariff, region in regional_tariffs.items():
+for region, tariff in list(regional_tariffs.items()):
     if tariff == "N/A" or tariff is None:
        regional_tariffs[tariff] = 0.0
     else:
-        regional_tariffs[tariff] = float(tariff)
+        regional_tariffs[region] = float(tariff)
     for row in sales_data:
         if row["quantity"] == "N/A" or row["quantity"] is None:
             row["quantity"] = 0.0
         else:
             row["quantity"] = int(row["quantity"])
-    if row("revenue") == "N/A" or row("revenue") is None:
-        row["revenue"] = 0.0
-    else:
-        row["revenue"] = float(row("revenue"))
+        if row["revenue"] == "N/A" or row["revenue"] is None:
+            row["revenue"] = 0.0
+        else:
+            row["revenue"] = float(row["revenue"])
 for row in sales_data:
     current_region = row["region"]
-    tariff = regional_tariffs.get(current_region, 0.0)
+    raw_tariff = regional_tariffs.get(current_region, 0.0)
+    if raw_tariff == "N/A" or raw_tariff is None:
+        tariff = 0.0
+    else:
+        tariff = float(raw_tariff)
     revenue = row["revenue"]
     net_profit = revenue - (revenue * (tariff/100))
     row["net_profit"] = round(net_profit, 2)
@@ -65,5 +69,5 @@ plt.bar(categories, profits, color="green", edgecolor="black")
 plt.title("Топ категорій товарів за чистим прибутком")
 plt.xlabel("Категорії товару")
 plt.ylabel("Чистий прибуток($)")
-plt.show()
 plt.tight_layout()
+plt.show()
