@@ -1,5 +1,7 @@
 import csv
 import json
+import pandas as pd
+import matplotlib.pyplot as plt
 #2
 sales_data = []
 with open("global_sales.csv", "r", encoding="utf-8") as file:
@@ -48,11 +50,19 @@ for row in sales_data:
 average_profit = sum(product_category_profit.values()) / len(product_category_profit)
 top_categories = {category: profit for category, profit in product_category_profit.items() if profit > average_profit}
 #8
-sorted_top_categories = sorted(top_categories, key=top_categories.get, reverse=True)
+sorted_top_categories = sorted(top_categories.items(), key=lambda item: item[1], reverse=True)
 #9
 with open("top_categories.json", "w", encoding="utf-8") as file:
     json.dump(sorted_top_categories, file, indent=4)
 #10
-
-
+df_top_categories = pd.DataFrame(sorted_top_categories)
+#11
+categories = [item[0] for item in sorted_top_categories]
+profits = [item[1] for item in sorted_top_categories]
+plt.figure(figsize=(9, 6))
+plt.bar(categories, profits, color=["#ff3399", "#ff66cc", "#ff99ff","#ffccff"])
+plt.title("Стовпчикова діаграма прибутку топ категорій")
+plt.xlabel("Категорія")
+plt.ylabel("Прибуток")
+plt.show()
 
