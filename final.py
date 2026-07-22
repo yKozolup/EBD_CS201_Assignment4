@@ -36,9 +36,40 @@ def add_net_profit(sales, tariffs):
         row["net_profit"] = round(revenue - (revenue * (tariff / 100)), 2)
     return sales
 
-def write_cleaned_sales(sales, path):
+def write_cleaned_csv(sales, path):
     fieldnames = list(sales[0].keys())
     with open(path, "w", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(sales)
+
+def build_top_categories(sales):
+    totals ={}
+    for row in sales:
+        category = row["product_category"]
+        totals[category] = totals.get(category, 0) + row["net_profit"]
+
+    average = sum(totals.values()) / len(totals)
+
+    above = dict(filter(lambda item: item[1] > average, totals.items()))
+
+    ordered = dict(sorted(above.items(), key=lambda item: item[1], reverse=True))
+
+    ordered = {category: round(profit, 2) for category, profit in ordered.items()}
+
+    return ordered
+
+def write_top_categories(top, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(top, f, ensure_ascii=False, indent=4)
+
+sales = read_sales("global_sales.csv")
+tariffs = read_tariffs("regional_tariffs.json")
+tariffs = clean_tariffs(tariffs)
+sales = clean_sales(sales)
+sales = add_net_profit(sales, tariffs)
+write_cleaned_csv(sales, "cleaned_sales_updated.csv")
+top = build_top_categories(sales)
+print(top)
+write_top_categories(top, "top_categories.json")
+print("Новий файл top_categories.json")
