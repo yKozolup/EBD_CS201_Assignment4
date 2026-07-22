@@ -1,6 +1,7 @@
 import csv
 import json
 import pandas as pd
+import matplotlib.pyplot as plt
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     csv_datalist = list(csv.DictReader(csvfile))
@@ -62,3 +63,9 @@ with open("top_categories.json", "w", encoding="utf-8") as f:
 
 top_table = pd.DataFrame(top_categories.items(), columns=["category", "net_profit"])
 print(top_table)
+
+plt.bar(top_categories.keys(), top_categories.values())
+plt.title("ПОТУЖНІ категорії і їх Profit")
+plt.xlabel("Category")
+plt.ylabel("Net Profit")
+plt.show()
