@@ -1,6 +1,7 @@
 import csv
 import json
 import pandas as pd
+import matplotlib.pyplot as plt
 from unicodedata import category
 
 sales_data = []
@@ -55,3 +56,14 @@ sorted_top_categories = dict(sorted_tuples)
 with open("top_categories.json", "w", encoding="utf-8") as f:
     json.dump(sorted_top_categories, f, ensure_ascii=False, indent=4)
 df = pd.DataFrame(list(sorted_top_categories.items()), columns=["Категорія", "Чистий прибуток"])
+print(df.to_string(index=False))
+print(f"\nСередній прибуток по всіх категоріях: {average_profit:.2f}\n")
+categories = list(sorted_top_categories.keys())
+profits = list(sorted_top_categories.values())
+plt.figure(figsize=(20, 10))
+plt.bar(categories, profits, color="green", edgecolor="black")
+plt.title("Топ категорій товарів за чистим прибутком")
+plt.xlabel("Категорії товару")
+plt.ylabel("Чистий прибуток($)")
+plt.show()
+plt.tight_layout()
