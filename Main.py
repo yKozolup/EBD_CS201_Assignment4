@@ -25,5 +25,10 @@ with open('global_sales.csv', 'r') as file:
         global_sales.append(row)
 print(global_sales)
 
+with open('cleaned_sales_updated.csv', 'w',newline='') as file:
+    writer = csv.DictWriter(file, fieldnames=header)
+    writer.writeheader()
+    writer.writerows(global_sales)
+
 
 
