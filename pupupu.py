@@ -1,6 +1,7 @@
 import json
 import csv
 import pandas as pd
+import matplotlib.pyplot as plt
 
 with open("regional_tariffs.json", "r", encoding="utf-8") as file:
     data = json.load(file)
@@ -62,3 +63,20 @@ with open("top_categories.json", "w", encoding="utf-8") as file:
 
 df = pd.DataFrame(top_categories.items(), columns=["Category", "Net Profit"])
 print(df.to_string(index=False))
+
+
+fig, aboba = plt.subplots()
+
+aboba.bar(df["Category"], df["Net Profit"], color='#ffb3d9')
+aboba.set_title("Чистий прибуток за категоріями")
+aboba.set_xlabel("Категорії")
+aboba.set_ylabel("Прибуток")
+
+fig1, aboba2 = plt.subplots()
+max_profit = max(top_categories.values())
+aboba2.plot(df["Category"], df["Net Profit"], marker="o",color="#E75480")
+aboba2.set_title("Чистий прибуток за категоріями")
+aboba2.set_xlabel("Категорії")
+aboba2.set_ylabel("Прибуток")
+aboba2.set_ylim(bottom=0, top=max_profit * 1.1)
+plt.show()
