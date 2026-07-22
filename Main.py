@@ -30,17 +30,16 @@ for region, tariff in tariffs.items():
 for row in sales:
     region = row["region"]
     revenue = row["revenue"]
-    tariff = tariffs.get(region)
+    tariff = tariffs.get(region, 0.0)
 
     net_profit = revenue - (revenue * tariff/100)
     row["net_profit"] = net_profit
 
-with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
-fieldnames = sales[0].keys()
-writer = csv.DictWriter(file, fieldnames=fieldnames)
-
-writer.writeheader()
-writer.writerows(sales)
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as file:
+    fieldnames = sales[0].keys()
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(sales)
 
 category_profits = {}
 for row in sales:
@@ -59,3 +58,12 @@ sorted_top_categories = {
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
     json.dump(sorted_top_categories, file, indent=4)
+
+df_top = pd.DataFrame(list(sorted_top_categories.items()), columns=["category", "Net Profit"])
+print(df_top)
+plt.figure(figsize=(10, 6))
+plt.bar(df_top["category"], df_top["Net Profit"], color="blue")
+plt.title("Top Categories", fontsize=16)
+plt.xlabel("Category", fontsize=14)
+plt.ylabel("Net Profit($)", fontsize=14)
+plt.show()
