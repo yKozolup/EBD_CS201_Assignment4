@@ -1,5 +1,6 @@
 import csv
 import json
+import pandas as pd
 
 with open("global_sales.csv", "r", encoding="utf-8") as csvfile:
     csv_datalist = list(csv.DictReader(csvfile))
@@ -54,3 +55,10 @@ categories_above_average = [category for category, profit in category_profit.ite
 
 above_average_sorted = sorted(categories_above_average, key=lambda x: category_profit[x], reverse=True)
 print(above_average_sorted)
+
+top_categories = {category: category_profit[category] for category in above_average_sorted}
+with open("top_categories.json", "w", encoding="utf-8") as f:
+    json.dump(top_categories, f, indent=4)
+
+top_table = pd.DataFrame(top_categories.items(), columns=["category", "net_profit"])
+print(top_table)
