@@ -1,5 +1,7 @@
 import csv
 import json
+from unicodedata import category
+
 sales_data = []
 with open("global_sales.csv", "r", encoding="utf-8") as f:
     reader = csv.DictReader(f)
@@ -28,9 +30,25 @@ for row in sales_data:
     net_profit = revenue - (revenue * (tariff/100))
     row["net_profit"] = round(net_profit, 2)
 names = list(sales_data[0].keys())
-with open("clean.csv", "w", newline="",  encoding="utf-8") as f:
+with open("cleaned_sales_updated.csv", "w", newline="",  encoding="utf-8") as f:
     writer = csv.DictWriter(f, names)
     writer.writeheader()
     writer.writerows(sales_data)
-
+category_profit = {}
+for row in sales_data:
+    category = row["product_category"]
+    profit = row["net_profit"]
+    if category in category_profit:
+        category_profit[category] += profit
+    else:
+        category_profit[category] = profit
+total_sum = sum(category_profit.values())
+average_profit = total_sum / len(category_profit)
+top_category = {
+    category: profit
+    for category, profit in category_profit.items()
+    if profit > average_profit
+}
+sorted_tuples = sorted(top_category.items(), key=lambda x: x[1], reverse=True)
+sorted_top_categories = dict(sorted_tuples)
 
