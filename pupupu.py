@@ -1,5 +1,6 @@
 import json
 import csv
+import pandas as pd
 
 with open("regional_tariffs.json", "r", encoding="utf-8") as file:
     data = json.load(file)
@@ -55,6 +56,9 @@ average_profit= sum(new_sales_dict.values()) / len(new_sales_dict)
 updated_dict={category:net_profit for category, net_profit in new_sales_dict.items() if net_profit>average_profit}
 
 # Відсортуйте успішні категорії за спаданням прибутку (використайте функцію sorted або метод sort).
-sorted_dict= dict(sorted(updated_dict.items(), key=lambda data: data[1], reverse=True))
+top_categories= dict(sorted(updated_dict.items(), key=lambda data: data[1], reverse=True))
 with open("top_categories.json", "w", encoding="utf-8") as file:
-    json.dump(sorted_dict, file, indent=4)
+    json.dump(top_categories, file, indent=4)
+
+df = pd.DataFrame(top_categories.items(), columns=["Category", "Net Profit"])
+print(df.to_string(index=False))
