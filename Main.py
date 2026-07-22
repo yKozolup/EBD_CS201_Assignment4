@@ -24,21 +24,38 @@ for row in sales:
     row["revenue"] = clean_data(row["revenue"])
 
 for region, tariff in tariffs.items():
-    tariffs["region"] = clean_data(tariff)
+    tariffs[region] = clean_data(tariff)
 
 
 for row in sales:
     region = row["region"]
     revenue = row["revenue"]
+    tariff = tariffs.get(region)
 
-tariff = tariffs.get(region)
-net_profit = revenue - (revenue * tariff/100)
-row["net_profit"] = net_profit
+    net_profit = revenue - (revenue * tariff/100)
+    row["net_profit"] = net_profit
 
-with open("clean_sales_updated.csv", "w", encoding="utf-8") as file:
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
 fieldnames = sales[0].keys()
 writer = csv.DictWriter(file, fieldnames=fieldnames)
 
 writer.writeheader()
 writer.writerows(sales)
 
+category_profits = {}
+for row in sales:
+    categ = row["product_category"]
+    prof = row["net_profit"]
+    category_profits[categ] = category_profits.get(categ, 0) + prof
+
+avg_profit = sum(category_profits.values()) / len(category_profits)
+
+filtered_categories = {categ:profit for categ,profit in category_profits.items() if profit > avg_profit}
+
+sorted_top_categories = {
+    cat: filtered_categories[cat]
+    for cat in sorted(filtered_categories, key=filtered_categories.get, reverse=True)
+}
+
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(sorted_top_categories, file, indent=4)
