@@ -64,8 +64,14 @@ with open("top_categories.json", "w", encoding="utf-8") as f:
 top_table = pd.DataFrame(top_categories.items(), columns=["category", "net_profit"])
 print(top_table)
 
-plt.bar(top_categories.keys(), top_categories.values())
+plt.figure(figsize= (10,5))
+a = plt.bar(top_categories.keys(), top_categories.values(), color="darkgreen")
+
+plt.ylim(0, 10000000)
 plt.title("ПОТУЖНІ категорії і їх Profit")
 plt.xlabel("Category")
 plt.ylabel("Net Profit")
+plt.bar_label(a, fmt="%.2f")
+plt.axhline(average_profit, color="red", label = "Average")
+plt.legend()
 plt.show()
