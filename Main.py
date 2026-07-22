@@ -49,5 +49,10 @@ for c in cvuc:
     category_data.append(yay)
 
 filtered_category_data = [c for c in category_data if c['net_profit']>sum(j['net_profit'] for j in category_data)/len(category_data)]
-print(filtered_category_data)
+
+sorted_category_data = sorted(filtered_category_data, key=lambda k: k['net_profit'], reverse=True)
+print(sorted_category_data)
+with open('top_categories.json', 'w') as file:
+    json.dump(sorted_category_data, file, indent=4)
+
 
