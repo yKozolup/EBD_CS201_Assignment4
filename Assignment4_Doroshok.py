@@ -36,7 +36,23 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as fil
     writer.writeheader()
     writer.writerows(sales_data)
 #6
-
+product_category_profit = {}
+for row in sales_data:
+    category = row["product_category"]
+    profit = row["net_profit"]
+    if category in product_category_profit:
+        product_category_profit[category] += profit
+    else:
+        product_category_profit[category] = profit
+#7
+average_profit = sum(product_category_profit.values()) / len(product_category_profit)
+top_categories = {category: profit for category, profit in product_category_profit.items() if profit > average_profit}
+#8
+sorted_top_categories = sorted(top_categories, key=top_categories.get, reverse=True)
+#9
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(sorted_top_categories, file, indent=4)
+#10
 
 
 
