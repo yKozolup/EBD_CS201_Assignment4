@@ -29,3 +29,11 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8") as file:
     writer = csv.DictWriter(file, fieldnames=["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"])
     writer.writeheader()
     writer.writerows(reader)
+
+net_profit_category_sum = {}
+for row in reader:
+   if row["product_category"] not in net_profit_category_sum:
+       net_profit_category_sum[row["product_category"]] = row["net_profit"]
+   else:
+       net_profit_category_sum[row["product_category"]] += row["net_profit"]
+print(net_profit_category_sum)
