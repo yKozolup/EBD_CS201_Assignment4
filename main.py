@@ -1,6 +1,7 @@
 import json
 import csv
 import pandas as pd
+import matplotlib.pyplot as plt
 
 with open('regional_tariffs.json', 'r', encoding='utf8') as file:
     dictionary = json.load(file)
@@ -66,3 +67,18 @@ with open('top_categories.json', 'w', encoding='utf8') as file:
 
 df = pd.DataFrame(sorted_new_net_ptofit.items(), columns=['Category', 'Net profit'])
 print(df)
+
+
+
+plt.bar(df['Category'], df['Net profit'], color='purple')
+plt.title('Top categories')
+plt.xlabel('Category')
+plt.ylabel('Net profit')
+plt.show()
+
+# fig, ax = plt.subplots()
+# ax.bar(df['Category'], df['Net profit'], color='purple')
+# ax.set_title('Top categories')
+# ax.set_xlabel('Category')
+# ax.set_ylabel('Net profit')
+# plt.show()
