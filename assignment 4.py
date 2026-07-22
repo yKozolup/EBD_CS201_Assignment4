@@ -37,3 +37,8 @@ for row in reader:
    else:
        net_profit_category_sum[row["product_category"]] += row["net_profit"]
 print(net_profit_category_sum)
+
+average_profit = sum(list(net_profit_category_sum.values())) / len(list(net_profit_category_sum))
+print(average_profit)
+successful_categories = [(category, net_profit_sum) for category, net_profit_sum in net_profit_category_sum.items() if net_profit_sum > average_profit]
+print(successful_categories)
