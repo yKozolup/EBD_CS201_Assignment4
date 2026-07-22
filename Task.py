@@ -21,5 +21,11 @@ for tariff, region in regional_tariffs.items():
         row["revenue"] = 0.0
     else:
         row["revenue"] = float(row("revenue"))
+for row in sales_data:
+    current_region = row["region"]
+    tariff = regional_tariffs.get(current_region, 0.0)
+    revenue = row["revenue"]
+    net_profit = revenue - (revenue * (tariff/100))
+    row["net_profit"] = round(net_profit, 2)
 
 
