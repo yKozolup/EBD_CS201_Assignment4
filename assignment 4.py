@@ -1,5 +1,6 @@
 import csv
 import json
+import pandas as pd
 
 with open("regional_tariffs.json", "r", encoding="utf-8") as file:
     regional_tariffs = json.load(file)
@@ -43,8 +44,15 @@ print(average_profit)
 successful_categories = [(category, net_profit_sum) for category, net_profit_sum in net_profit_category_sum.items() if net_profit_sum > average_profit]
 print(successful_categories)
 
-sort_successful_categories = sorted(successful_categories, key=lambda x: x[1], reverse=True)
+sort_successful_categories = dict(sorted(successful_categories, key=lambda x: x[1], reverse=True))
 print(sort_successful_categories)
 
 with open("top_categories.json", "w", encoding="utf-8") as file:
     json.dump(sort_successful_categories, file, indent=1)
+
+df = pd.DataFrame(sort_successful_categories.items(), columns=["category", "net_profit"])
+print(df)
+
+
+
+
