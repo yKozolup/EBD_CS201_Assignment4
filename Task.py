@@ -1,5 +1,6 @@
 import csv
 import json
+import pandas as pd
 from unicodedata import category
 
 sales_data = []
@@ -51,4 +52,6 @@ top_category = {
 }
 sorted_tuples = sorted(top_category.items(), key=lambda x: x[1], reverse=True)
 sorted_top_categories = dict(sorted_tuples)
-
+with open("top_categories.json", "w", encoding="utf-8") as f:
+    json.dump(sorted_top_categories, f, ensure_ascii=False, indent=4)
+df = pd.DataFrame(list(sorted_top_categories.items()), columns=["Категорія", "Чистий прибуток"])
