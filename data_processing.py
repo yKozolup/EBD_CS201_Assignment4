@@ -44,7 +44,7 @@ for sale in csv_datalist:
 for category in category_profit:
     category_profit[category] = round(category_profit[category], 2)
 
-# print(category_profit)
+print(category_profit)
 
 average_profit = sum(category_profit.values()) / len(category_profit)
 # print(average_profit)
@@ -52,4 +52,5 @@ average_profit = sum(category_profit.values()) / len(category_profit)
 categories_above_average = [category for category, profit in category_profit.items() if profit > average_profit]
 # print(categories_above_average)
 
-
+above_average_sorted = sorted(categories_above_average, key=lambda x: category_profit[x], reverse=True)
+print(above_average_sorted)
