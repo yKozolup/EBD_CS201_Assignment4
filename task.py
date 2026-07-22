@@ -29,3 +29,14 @@ for region in tariffs:
         tariffs[region] = 0.0
     else:
         tariffs[region] = float(tariffs[region])
+
+for row in sales:
+    tariff = tariffs[row["region"]]
+    row["net_profit"] = round(row["revenue"] - (row["revenue"] * (tariff / 100)), 2)
+
+with open("cleaned_sales_updated.csv", "w", newline="") as file:
+    fieldnames = ["transaction_id", "date", "region", "product_category", "quantity", "revenue", "net_profit"]
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+    writer.writeheader()
+    for row in sales:
+        writer.writerow(row)
