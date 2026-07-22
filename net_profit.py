@@ -11,3 +11,5 @@ category: profit
 for category, profit in total_profit_in_category.items()
     if profit > avg
 }
+top_categories = dict(sorted(above_avg.items(), key=lambda item: item[1], reverse=True))
+
