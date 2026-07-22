@@ -13,3 +13,5 @@ for category, profit in total_profit_in_category.items()
 }
 top_categories = dict(sorted(above_avg.items(), key=lambda item: item[1], reverse=True))
 
+with open("top_categories.json", "w", encoding="utf-8") as file:
+    json.dump(top_categories, file, ensure_ascii=False, indent=2)
