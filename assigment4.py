@@ -24,7 +24,8 @@ for sale in sales_data:
     tariff = tariffs[sale["region"]]
     sale["net_profit"] = sale["revenue"] - (sale["revenue"] * (tariff / 100))
 with open("cleaned_sales_updated.csv", "w", newline="") as file:
-    writer = csv.DictWriter(file, fieldnames=sales_data[0].keys())
+    columns = list(sales_data[0].keys())
+    writer = csv.DictWriter(file, fieldnames=columns)
     writer.writeheader()
     writer.writerows(sales_data)
 category_profit = {}
@@ -51,5 +52,13 @@ import json
 with open("top_categories.json", "w") as file:
     json.dump(sorted_categories, file)
 import pandas
-df = pandas.DataFrame(sorted_categories)
+df = pandas.DataFrame(list(sorted_categories.items()),columns=["Category", "Profit"])
 print(df)
+import matplotlib.pyplot as plt
+categories = list(sorted_categories.keys())
+profits = list(sorted_categories.values())
+plt.bar(categories, profits)
+plt.title("Profit by Category")
+plt.xlabel("Category")
+plt.ylabel("Profit")
+plt.show()
